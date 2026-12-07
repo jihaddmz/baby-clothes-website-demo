@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Little Cloud — Organic Baby Clothes</title>
+<meta name="description" content="Soft organic cotton clothes for newborns, babies and toddlers. Order on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..600,100&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: gentle, warm, unhurried; short lines, lots of cream air.
+   IDEA: cotton becomes a cloud-soft outfit, one scroll at a time.
+   PICTURE: a pinned scroll story (Flow video frames on a canvas, SVG fallback), then the shop.
+   COLOUR and TYPE: oat cream ground, powder blue, blush, sage; soft Fraunces for titles, Inter for text. */
+:root{--cream:#f7f1e8;--oat:#efe5d6;--blue:#cfe0ee;--blue2:#8fb3d1;--blush:#f2d4cc;--sage:#b9c8b0;--ink:#2b2f3a;--mute:#6c6f78;--line:#e4d9c8;--wa:#1f8f4e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-weight:600;margin:0;line-height:1.08;text-wrap:balance}
+a{color:inherit}
+img{display:block;max-width:100%}
+button,select{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--cream);font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff;width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+:focus-visible{outline:2.5px solid var(--blue2);outline-offset:3px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
+nav.solid{background:rgba(247,241,232,.88);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:600 21px Fraunces,serif;font-variation-settings:"SOFT" 100;text-decoration:none}
+.logo svg{width:34px;height:22px}
+nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{text-decoration:none;color:var(--mute);font-size:15px}
+nav ul a:hover{color:var(--ink)}
+.bag-btn{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;cursor:pointer}
+.bag-btn svg{width:20px;height:20px}
+.bag-btn b{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--blush);color:var(--ink);font-size:12px;line-height:20px;text-align:center}
+.bag-btn b:empty{display:none}
+.bag-btn.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.15)}}
+@media(max-width:760px){nav ul{display:none}.bag-btn{margin-left:auto}}
+
+/* scroll story */
+.story{position:relative;height:420vh}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(ellipse 60% 55% at 50% 60%,#fffaf3,transparent 70%),var(--cream)}
+.pin canvas,.pin .fallback{position:absolute;inset:0;width:100%;height:100%}
+.pin canvas{display:none}
+.story.has-frames canvas{display:block}
+.story.has-frames .fallback{display:none}
+.beats{position:absolute;inset:0;pointer-events:none}
+.beat{position:absolute;left:0;right:0;top:clamp(84px,13vh,140px);text-align:center;opacity:0;transform:translateY(18px);transition:opacity .5s,transform .6s}
+.beat.on{opacity:1;transform:none;pointer-events:auto}
+.beat h1,.beat h2{font-size:clamp(38px,6.4vw,84px)}
+.beat p{color:var(--mute);max-width:460px;margin:14px auto 0;font-size:17px}
+.beat .btn{margin-top:22px}
+.cue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font-size:13px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase;transition:opacity .4s}
+.cue::after{content:"";display:block;width:1.5px;height:28px;margin:8px auto 0;background:var(--ink);animation:cue 1.8s infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+.fallback .cotton circle{fill:#fff;stroke:var(--line);stroke-width:2}
+.fallback .yarn{fill:none;stroke:var(--blush);stroke-width:9;stroke-linecap:round}
+.fallback .onesie{fill:var(--blue);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.fallback .extra{fill:var(--sage);stroke:var(--ink);stroke-width:3}
+@media(prefers-reduced-motion:reduce){.beat{transition:opacity .2s;transform:none}.cue::after{animation:none}html{scroll-behavior:auto}}
+
+/* bands */
+.band{padding:clamp(72px,11vw,130px) 0}
+.band h2{font-size:clamp(32px,4.6vw,56px)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.head p{max-width:420px;color:var(--mute);margin:0}
+
+.ages{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.age{border:0;border-radius:28px;padding:30px 26px 26px;text-align:left;cursor:pointer;transition:transform .25s}
+.age:hover{transform:translateY(-4px)}
+.age h3{font-size:28px}
+.age span{display:block;color:var(--mute);margin-top:4px}
+.age i{display:block;font-style:normal;font-weight:600;margin-top:26px}
+.age:nth-child(1){background:var(--blush)}.age:nth-child(2){background:var(--blue)}.age:nth-child(3){background:var(--sage)}
+@media(max-width:760px){.ages{grid-template-columns:1fr}}
+
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:14px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 20px}
+.card{display:flex;flex-direction:column}
+.card .ph{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:var(--oat)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .ph img{transform:scale(1.04)}
+.badge{position:absolute;top:12px;left:12px;padding:3px 12px;border-radius:999px;background:#fff;font-size:12px;font-weight:600}
+.card.out .ph img{filter:grayscale(.6) opacity(.7)}
+.card h3{font-size:20px;margin-top:14px}
+.price{font-weight:600;margin:2px 0 10px}
+.opts{display:flex;gap:8px;margin-bottom:10px}
+.opts label{flex:1}
+.opts select{width:100%;min-height:40px;padding:0 10px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:14px}
+.card .btn{min-height:44px;margin-top:auto}
+.status{color:var(--mute);font-size:14px;margin-top:8px}
+
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.feature img{border-radius:32px;aspect-ratio:1;object-fit:cover;width:100%}
+.feature p{color:var(--mute);font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.stats b{display:block;font:600 clamp(30px,3.4vw,42px) Fraunces,serif;font-variation-settings:"SOFT" 100}
+.stats span{font-size:14px;color:var(--mute)}
+@media(max-width:820px){.feature{grid-template-columns:1fr}}
+
+.gift{background:var(--blue);border-radius:40px;padding:clamp(28px,5vw,64px)}
+.gift .feature img{aspect-ratio:4/3}
+.gift ul{padding-left:20px;margin:16px 0 24px}
+
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:20px;overflow:hidden}
+th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--oat);font-size:14px}
+tr:last-child td{border-bottom:0}
+.table-scroll{overflow-x:auto}
+
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.reviews figure{margin:0;padding:28px;border-radius:24px;background:#fff}
+.reviews blockquote{margin:0 0 16px;font:500 19px/1.45 Fraunces,serif;font-variation-settings:"SOFT" 100}
+.reviews figcaption{color:var(--mute);font-size:14px}
+@media(max-width:820px){.reviews{grid-template-columns:1fr}}
+
+.visit{background:var(--ink);color:var(--cream)}
+.visit p,.visit dd{color:#cfc8bd}
+.visit dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;margin:24px 0 30px}
+.visit dt{font-weight:600}
+.visit dd{margin:0}
+.visit .btn.ghost{color:var(--cream);border-color:#6b6e78}
+footer{padding:28px 0;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* bag drawer */
+dialog.bag{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(420px,100vw);padding:0;border:0;background:var(--cream);color:var(--ink)}
+dialog.bag[open]{display:flex;flex-direction:column;animation:slide .3s ease-out}
+dialog.bag::backdrop{background:rgba(43,47,58,.4)}
+@keyframes slide{from{transform:translateX(100%)}}
+.bag header{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.bag header h2{font-size:26px}
+.x{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:20px;line-height:1}
+.lines{flex:1;overflow:auto;padding:8px 22px;list-style:none;margin:0}
+.line{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.line img{width:72px;height:88px;border-radius:14px;object-fit:cover;background:var(--oat)}
+.line h3{font-size:17px}
+.line small{display:block;color:var(--mute)}
+.qty{display:inline-flex;align-items:center;gap:4px;margin-top:8px}
+.qty button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+.qty span{min-width:24px;text-align:center}
+.rm{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:13px;padding:4px 0}
+.line .sum{font-weight:600;text-align:right}
+.line.gone{opacity:.6}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+.bag footer{padding:18px 22px 22px;border-top:1px solid var(--line);color:var(--ink)}
+.total{display:flex;justify-content:space-between;font-weight:600;font-size:18px;margin-bottom:14px}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;z-index:30;transform:translate(-50%,calc(100% + 40px));visibility:hidden;transition:transform .3s,visibility .3s;padding:12px 20px;border-radius:999px;background:var(--ink);color:var(--cream);font-size:14px;pointer-events:none}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Little Cloud home"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M9 21a8 8 0 1 1 2.4-15.6A9 9 0 0 1 28 8a6.5 6.5 0 0 1-1 13Z" fill="#cfe0ee" stroke="#2b2f3a" stroke-width="1.6"/></svg>Little Cloud</a>
+  <ul><li><a href="#shop">Shop</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#gifts">Gifts</a></li><li><a href="#visit">Visit</a></li></ul>
+  <button class="bag-btn" id="bagBtn" aria-label="Open bag, 0 items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="bagCount"></b></button>
+</div></nav>
+
+<main id="top">
+<section class="story" id="story" aria-label="From cotton to cloud-soft clothes">
+  <div class="pin">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <svg class="fallback" id="fb" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <g transform="translate(0 90)">
+        <g class="cotton" id="fbCotton"><circle cx="370" cy="300" r="38"/><circle cx="425" cy="292" r="44"/><circle cx="398" cy="262" r="40"/><circle cx="352" cy="270" r="30"/><circle cx="452" cy="262" r="30"/></g>
+        <path class="yarn" id="fbYarn" pathLength="1" d="M400 290c80-90 190-40 150 40s-210 70-200-20 170-120 220-40 -40 160-170 140"/>
+        <path class="onesie" id="fbOnesie" pathLength="1" d="M340 170q60 34 120 0l80 40-25 60-45-15v145q0 40-40 50h-10q-20-24-40 0h-10q-40-10-40-50V255l-45 15-25-60Z"/>
+        <g class="extra" id="fbExtras">
+          <path d="M205 330a45 45 0 0 1 90 0Z"/><circle cx="250" cy="280" r="9"/>
+          <path d="M540 410h34q14 0 14 14v6h-58v-8q0-12 10-12Z"/><path d="M600 420h34q14 0 14 14v6h-58v-8q0-12 10-12Z"/>
+        </g>
+      </g>
+    </svg>
+    <div class="beats">
+      <div class="beat on" data-to=".25"><h1>1. Soft starts here.</h1><p>Organic cotton, picked for the tiniest skin.</p></div>
+      <div class="beat" data-to=".5"><h2>2. Spun slow, spun gentle.</h2><p>No harsh dyes. No scratchy seams.</p></div>
+      <div class="beat" data-to=".75"><h2>3. Made for tiny hugs.</h2><p>Knitted soft and cut to move with them.</p></div>
+      <div class="beat" data-to="1.01"><h2>It all comes together.</h2><p>Everything they need for their first cuddly days.</p><a class="btn" href="#shop">Shop the collection</a></div>
+    </div>
+    <div class="cue" id="cue">Scroll</div>
+  </div>
+</section>
+
+<section class="band" id="shop"><div class="wrap">
+  <div class="head"><div><p class="eyebrow">Shop by age</p><h2>Sized for every little stage</h2></div><p>From the first week home to the first wobbly steps.</p></div>
+  <div class="ages">
+    <button class="age" data-age="newborn"><h3>Newborn</h3><span>0–3 months</span><i>Shop newborn →</i></button>
+    <button class="age" data-age="baby"><h3>Baby</h3><span>3–12 months</span><i>Shop baby →</i></button>
+    <button class="age" data-age="toddler"><h3>Toddler</h3><span>1–3 years</span><i>Shop toddler →</i></button>
+  </div>
+</div></section>
+
+<section class="band" id="products" style="padding-top:0"><div class="wrap">
+  <div class="head"><div><p class="eyebrow">The collection</p><h2>Our softest pieces</h2></div>
+    <div class="filters" role="group" aria-label="Filter by age">
+      <button class="chip" data-filter="all" aria-pressed="true">All</button><button class="chip" data-filter="newborn" aria-pressed="false">Newborn</button><button class="chip" data-filter="baby" aria-pressed="false">Baby</button><button class="chip" data-filter="toddler" aria-pressed="false">Toddler</button>
+    </div></div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+</div></section>
+
+<section class="band" style="background:var(--oat)"><div class="wrap feature">
+  <img src="https://images.unsplash.com/photo-1768693602418-260d828b878d?w=900&h=900&fit=crop&auto=format&q=70" alt="Folded baby clothes in a woven basket" loading="lazy">
+  <div><p class="eyebrow">Why it's soft</p><h2>Gentle on skin, easy on parents</h2>
+    <p>Every piece is knitted from certified organic cotton, washed soft before it reaches you, and finished with flat seams and snap buttons that make 3 a.m. changes quicker.</p>
+    <div class="stats"><div><b>100%</b><span>organic cotton</span></div><div><b>0</b><span>harsh dyes or scents</span></div><div><b>60°</b><span>machine washable</span></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="gifts"><div class="wrap gift"><div class="feature">
+  <div><p class="eyebrow">Gift sets</p><h2>The Welcome Home box</h2>
+    <p>Our favourite first outfit, wrapped and ready for a new arrival.</p>
+    <ul><li>Ribbed romper and knit bonnet</li><li>Soft booties</li><li>Gift wrap and a handwritten card</li></ul>
+    <button class="btn" id="giftAdd" data-id="welcome-set" hidden>Add to bag — <span id="giftPrice"></span></button>
+  </div>
+  <img src="https://images.unsplash.com/photo-1632469188022-b5db09a70fbc?w=1000&h=750&fit=crop&auto=format&q=70" alt="Baby shoes, hat and sweater laid out together" loading="lazy">
+</div></div></section>
+
+<section class="band" id="sizes" style="padding-top:0"><div class="wrap">
+  <div class="head"><div><p class="eyebrow">Size guide</p><h2>Find their fit</h2></div><p>Between sizes? Go up one: our cotton is pre-washed, so it won't shrink much, and they grow fast.</p></div>
+  <div class="table-scroll"><table>
+    <thead><tr><th scope="col">Size</th><th scope="col">Age</th><th scope="col">Height</th><th scope="col">Weight</th></tr></thead>
+    <tbody>
+      <tr><td>0-3m</td><td>Newborn – 3 months</td><td>50–62 cm</td><td>3–6 kg</td></tr>
+      <tr><td>3-6m</td><td>3 – 6 months</td><td>62–68 cm</td><td>6–8 kg</td></tr>
+      <tr><td>6-12m</td><td>6 – 12 months</td><td>68–80 cm</td><td>8–10 kg</td></tr>
+      <tr><td>1-2y</td><td>1 – 2 years</td><td>80–92 cm</td><td>10–13 kg</td></tr>
+      <tr><td>2-3y</td><td>2 – 3 years</td><td>92–98 cm</td><td>13–15 kg</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="head"><div><p class="eyebrow">Parents say</p><h2>Loved in tiny ways</h2></div><p>Sample reviews for this demo.</p></div>
+  <div class="reviews">
+    <figure><blockquote>“The only romper my son doesn't fuss in. It's got softer with every wash.”</blockquote><figcaption>Maya, mum of one</figcaption></figure>
+    <figure><blockquote>“Ordered on WhatsApp in the morning, and it was at my door the next day.”</blockquote><figcaption>Rami, first-time dad</figcaption></figure>
+    <figure><blockquote>“The Welcome Home box was the gift everyone asked about at the baby shower.”</blockquote><figcaption>Lea, auntie</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band visit" id="visit"><div class="wrap feature">
+  <div><p class="eyebrow" style="color:#a9a39a">Visit or message us</p><h2>Come say hello</h2>
+    <p>Feel the fabrics in our little shop, or fill your bag here and send us the order on WhatsApp.</p>
+    <dl><dt>Shop</dt><dd>Mar Mikhael, Beirut (sample address)</dd><dt>Hours</dt><dd>Mon–Sat, 10:00 – 19:00</dd><dt>WhatsApp</dt><dd><a href="https://wa.me/96181909560">+961 81 909 560</a></dd></dl>
+    <a class="btn ghost" href="https://wa.me/96181909560" target="_blank" rel="noopener">Message us</a>
+  </div>
+  <svg viewBox="0 0 400 260" role="img" aria-label="A small cloud"><path d="M100 230a70 70 0 1 1 21-137 80 80 0 0 1 150 20 56 56 0 1 1 9 117Z" fill="#cfe0ee" opacity=".9"/></svg>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Little Cloud. Demo site: products, prices and reviews are samples.</span><span>Photos from Unsplash</span></div></footer>
+
+<dialog class="bag" id="bag" aria-labelledby="bagTitle">
+  <header><h2 id="bagTitle">Your bag</h2><button class="x" id="bagClose" aria-label="Close bag">×</button></header>
+  <ul class="lines" id="lines"></ul>
+  <footer>
+    <div class="total"><span>Total</span><span id="bagTotal">$0.00</span></div>
+    <button class="btn wa" id="waBtn" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.4Z"/></svg>Order on WhatsApp</button>
+    <p class="note">We'll confirm sizes, delivery and payment with you on WhatsApp.</p>
+  </footer>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<!-- Sample products: the same columns as the Google Sheet. Shown until SHEET_CSV_URL is set, or when the sheet can't be reached. -->
+<script type="text/csv" id="sample-products">id,name,age,price,sizes,colours,image_url,badge,in_stock,featured
+cloud-romper,Cloud Ribbed Romper,newborn,29,"0-3m, 3-6m","Oat, Grey",https://images.unsplash.com/photo-1617331140180-e8262094733a,New,yes,yes
+onesie-trio,Onesie Trio Pack,newborn,39,"0-3m, 3-6m",Mixed,https://images.unsplash.com/photo-1569974641446-22542de88536,,yes,yes
+bunny-overalls,Bunny Overalls,baby,34,"3-6m, 6-12m",Blue,https://images.unsplash.com/photo-1780329942969-eb17bf426e37,Sale,yes,yes
+sleepy-pyjamas,Sleepy Cloud Pyjamas,baby,24,"3-6m, 6-12m","Blue, Oat",https://images.unsplash.com/photo-1582212742235-a2500f31cb39,,yes,no
+blush-bodysuit,Blush Bodysuit,newborn,18,"0-3m, 3-6m, 6-12m","Blush, White",https://images.unsplash.com/photo-1587116215900-bb2bba7c7cff,,yes,no
+knit-bonnet,Knit Bonnet,newborn,14,"0-3m, 3-6m",Cream,https://images.unsplash.com/photo-1604917621956-10dfa7cce2e7,,yes,no
+little-steps,Little Steps Booties,baby,16,"3-6m, 6-12m","Blue, Sage",https://images.unsplash.com/photo-1678192568478-9488ee55def6,,yes,no
+polka-set,Polka Play Set,toddler,32,"1-2y, 2-3y",Black & White,https://images.unsplash.com/photo-1518831959646-742c3a14ebf7,,yes,no
+rainbow-sweater,Rainbow Stripe Sweater,toddler,36,"1-2y, 2-3y",Rainbow,https://images.unsplash.com/photo-1773747203070-fb053b12af82,New,yes,no
+cozy-beanie,Cozy Knit Beanie,toddler,15,"1-2y, 2-3y",Grey,https://images.unsplash.com/photo-1610901158532-d246c011729e,,no,no
+welcome-set,Welcome Home Gift Box,newborn,69,"0-3m, 3-6m",Oat,https://images.unsplash.com/photo-1632469188022-b5db09a70fbc,Gift,yes,no
+</script>
+
+<script>
+// Paste the Google Sheet's "Publish to web" CSV link here (see README). Empty = use the sample products above.
+const SHEET_CSV_URL = '';
+const WHATSAPP = '96181909560';
+const BAG_KEY = 'littlecloud-bag';
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = cents => '$' + (cents / 100).toFixed(2);
+
+/* ---------- products ---------- */
+function parseCSV(text) {
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++ } else q = false } else f += c }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = '' }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = '' }
+    else f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row) }
+  return rows.filter(r => r.some(x => x.trim()));
+}
+// Google Drive share links don't show as images; the thumbnail URL does (the file must be shared "anyone with the link").
+function imageUrl(u) {
+  const drive = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
+  if (drive) return `https://drive.google.com/thumbnail?id=${drive[1]}&sz=w1000`;
+  if (/^https:\/\/images\.unsplash\.com\/photo-[\w-]+$/.test(u)) return u + '?w=640&h=800&fit=crop&auto=format&q=70';
+  return /^https:\/\//.test(u) ? u : '';
+}
+const list = s => s.split(',').map(x => x.trim()).filter(Boolean);
+const yes = s => /^(yes|y|true|1)$/i.test(s);
+function toProducts(text) {
+  const [head = [], ...rows] = parseCSV(text);
+  const keys = head.map(h => h.trim().toLowerCase().replace(/\s+/g, '_'));
+  const seen = new Set();
+  return rows.map(r => Object.fromEntries(keys.map((k, i) => [k, (r[i] || '').trim()]))).map(o => ({
+    id: o.id || '', name: o.name || '', age: (o.age || '').toLowerCase(),
+    price: Math.round(parseFloat((o.price || '').replace(/[^\d.]/g, '')) * 100),
+    sizes: list(o.sizes || ''), colours: list(o.colours || ''), img: imageUrl(o.image_url || ''),
+    badge: o.badge || '', stock: !/^(no|n|false|0)$/i.test(o.in_stock || ''), featured: yes(o.featured || '')
+  })).filter(p => p.id && p.name && p.price > 0 && !seen.has(p.id) && seen.add(p.id))
+    .sort((a, b) => b.featured - a.featured);
+}
+
+let products = toProducts($('#sample-products').textContent);
+const byId = id => products.find(p => p.id === id);
+let filter = 'all';
+
+function renderGrid() {
+  const shown = products.filter(p => filter === 'all' || p.age === filter);
+  $('#grid').innerHTML = shown.length ? shown.map(p => `
+    <article class="card${p.stock ? '' : ' out'}" data-id="${esc(p.id)}">
+      <div class="ph">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : ''}${p.badge || !p.stock ? `<span class="badge">${esc(p.stock ? p.badge : 'Sold out')}</span>` : ''}</div>
+      <h3>${esc(p.name)}</h3><div class="price">${money(p.price)}</div>
+      <div class="opts">
+        ${p.sizes.length ? `<label><span class="sr">Size</span><select name="size">${p.sizes.map(s => `<option>${esc(s)}</option>`).join('')}</select></label>` : ''}
+        ${p.colours.length > 1 ? `<label><span class="sr">Colour</span><select name="colour">${p.colours.map(s => `<option>${esc(s)}</option>`).join('')}</select></label>` : ''}
+      </div>
+      <button class="btn" ${p.stock ? '' : 'disabled'}>${p.stock ? 'Add to bag' : 'Sold out'}</button>
+    </article>`).join('') : '<p class="status">Nothing here yet — check back soon.</p>';
+  const gift = byId('welcome-set');
+  $('#giftAdd').hidden = !(gift && gift.stock);
+  if (gift) $('#giftPrice').textContent = money(gift.price);
+}
+
+function setFilter(age) {
+  filter = age;
+  document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.filter === age));
+  renderGrid();
+}
+document.querySelectorAll('.chip').forEach(c => c.onclick = () => setFilter(c.dataset.filter));
+document.querySelectorAll('.age').forEach(a => a.onclick = () => { setFilter(a.dataset.age); $('#products').scrollIntoView() });
+
+/* ---------- bag ---------- */
+let bag = [];
+try { bag = JSON.parse(localStorage.getItem(BAG_KEY)) || [] } catch { bag = [] }
+if (!Array.isArray(bag)) bag = [];
+const saveBag = () => { try { localStorage.setItem(BAG_KEY, JSON.stringify(bag)) } catch {} };
+
+// Prices always come from the current product list, never from what was saved in the browser.
+function orderSummary(lines, find) {
+  let total = 0, count = 0; const rows = [];
+  for (const l of lines) {
+    const p = find(l.id);
+    if (!p || !p.stock || !(l.qty > 0)) continue;
+    const sum = p.price * l.qty; total += sum; count += l.qty;
+    const opts = [l.size, l.colour].filter(Boolean).join(', ');
+    rows.push(`• ${l.qty}× ${p.name}${opts ? ` (${opts})` : ''} – ${money(sum)}`);
+  }
+  const text = count ? `Hi Little Cloud! I'd like to order:\n${rows.join('\n')}\n\nTotal: ${money(total)}\n\nName:\nDelivery address:` : '';
+  return { total, count, text };
+}
+
+function addToBag(id, size = '', colour = '') {
+  const p = byId(id); if (!p || !p.stock) return;
+  size = size || p.sizes[0] || ''; colour = colour || p.colours[0] || '';
+  const line = bag.find(l => l.id === id && l.size === size && l.colour === colour);
+  if (line) line.qty++; else bag.push({ id, size, colour, qty: 1 });
+  saveBag(); renderBag();
+  $('#bagBtn').classList.remove('bump'); void $('#bagBtn').offsetWidth; $('#bagBtn').classList.add('bump');
+  toast(`${p.name} added to your bag`);
+}
+
+function renderBag() {
+  const s = orderSummary(bag, byId);
+  $('#bagCount').textContent = s.count || '';
+  $('#bagBtn').setAttribute('aria-label', `Open bag, ${s.count} item${s.count === 1 ? '' : 's'}`);
+  $('#bagTotal').textContent = money(s.total);
+  $('#waBtn').disabled = !s.count;
+  $('#lines').innerHTML = bag.length ? bag.map((l, i) => {
+    const p = byId(l.id), ok = p && p.stock;
+    return `<li class="line${ok ? '' : ' gone'}">
+      ${p && p.img ? `<img src="${esc(p.img)}" alt="">` : '<img alt="">'}
+      <div><h3>${esc(p ? p.name : l.id)}</h3><small>${esc([l.size, l.colour].filter(Boolean).join(' · '))}</small>
+        ${ok ? `<div class="qty"><button data-i="${i}" data-d="-1" aria-label="One less">−</button><span>${l.qty}</span><button data-i="${i}" data-d="1" aria-label="One more">+</button></div>` : '<small>No longer available</small>'}
+        <div><button class="rm" data-i="${i}" data-rm>Remove</button></div></div>
+      <div class="sum">${ok ? money(p.price * l.qty) : ''}</div></li>`;
+  }).join('') : '<li class="empty">Your bag is empty.<br>Find something soft below.</li>';
+}
+
+$('#grid').addEventListener('click', e => {
+  const btn = e.target.closest('.btn'); if (!btn) return;
+  const card = btn.closest('.card');
+  addToBag(card.dataset.id, card.querySelector('[name=size]')?.value, card.querySelector('[name=colour]')?.value);
+});
+$('#giftAdd').onclick = () => addToBag('welcome-set');
+$('#lines').addEventListener('click', e => {
+  const b = e.target.closest('button[data-i]'); if (!b) return;
+  const i = +b.dataset.i;
+  if (b.hasAttribute('data-rm')) bag.splice(i, 1);
+  else { bag[i].qty += +b.dataset.d; if (bag[i].qty < 1) bag.splice(i, 1) }
+  saveBag(); renderBag();
+});
+const dlg = $('#bag');
+$('#bagBtn').onclick = () => { renderBag(); dlg.showModal() };
+$('#bagClose').onclick = () => dlg.close();
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close() });
+$('#waBtn').onclick = () => {
+  const s = orderSummary(bag, byId); if (!s.count) return;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(s.text)}`, '_blank', 'noopener');
+};
+let toastTimer;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2200) }
+
+renderGrid(); renderBag();
+if (SHEET_CSV_URL) fetch(SHEET_CSV_URL).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(t => {
+  const fresh = toProducts(t);
+  if (fresh.length) { products = fresh; renderGrid(); renderBag() }
+}).catch(err => console.warn('Sheet not reachable, showing saved products', err));
+
+/* ---------- nav ---------- */
+const nav = $('#nav');
+addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), { passive: true });
+
+/* ---------- scroll story ---------- */
+const story = $('#story'), cv = $('#cv'), ctx = cv.getContext('2d');
+const beats = [...document.querySelectorAll('.beat')];
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let frames = [], progress = 0, ticking = false;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (p, a, b) => clamp((p - a) / (b - a));
+
+function sizeCanvas() { const d = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * d; cv.height = innerHeight * d; drawFrame() }
+function drawFrame() {
+  if (!frames.length) return;
+  let i = Math.round((still ? 1 : progress) * (frames.length - 1));
+  while (i > 0 && !frames[i].complete) i--; // show the nearest frame that has loaded
+  const im = frames[i]; if (!im.complete || !im.naturalWidth) return;
+  const w = cv.width, h = cv.height;
+  // phones: fit the width and sit below the headline; wide screens: fill the screen
+  const s = innerWidth < 760 ? Math.max(w / im.naturalWidth, h * .5 / im.naturalHeight) : Math.max(w / im.naturalWidth, h / im.naturalHeight);
+  const dw = im.naturalWidth * s, dh = im.naturalHeight * s;
+  ctx.fillStyle = '#f7f1e8'; ctx.fillRect(0, 0, w, h);
+  ctx.drawImage(im, (w - dw) / 2, innerWidth < 760 ? h * .62 - dh / 2 : (h - dh) / 2, dw, dh);
+}
+function drawFallback() {
+  const p = still ? 1 : progress;
+  const cot = $('#fbCotton'), yarn = $('#fbYarn'), one = $('#fbOnesie'), ex = $('#fbExtras');
+  cot.style.transformOrigin = '400px 290px';
+  cot.style.transform = `scale(${0.85 + seg(p, 0, .15) * .25 - seg(p, .2, .4) * 1.1})`;
+  cot.style.opacity = 1 - seg(p, .25, .4);
+  yarn.style.strokeDasharray = 1; yarn.style.strokeDashoffset = 1 - seg(p, .2, .48);
+  yarn.style.opacity = p > .2 ? 1 - seg(p, .6, .72) : 0; // a zero-length round cap would show as a dot
+  one.style.strokeDasharray = 1; one.style.strokeDashoffset = 1 - seg(p, .5, .7);
+  one.style.fillOpacity = seg(p, .66, .76);
+  ex.style.transform = `translateY(${(1 - seg(p, .76, .92)) * -260}px)`;
+  ex.style.opacity = seg(p, .76, .85);
+}
+function update() {
+  ticking = false;
+  const r = story.getBoundingClientRect();
+  progress = clamp(-r.top / (r.height - innerHeight));
+  beats.forEach((b, i) => b.classList.toggle('on', progress < +b.dataset.to && (i === 0 || progress >= +beats[i - 1].dataset.to)));
+  $('#cue').style.opacity = progress > .03 ? 0 : 1;
+  frames.length ? drawFrame() : drawFallback();
+}
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update) } }, { passive: true });
+addEventListener('resize', () => { sizeCanvas(); update() });
+
+fetch('assets/frames/manifest.json').then(r => r.ok ? r.json() : Promise.reject()).then(m => {
+  if (!(m.count > 0)) return;
+  frames = Array.from({ length: m.count }, (_, i) => {
+    const im = new Image(); im.decoding = 'async';
+    im.onload = () => { if (Math.abs(i - Math.round(progress * (m.count - 1))) < 3) drawFrame() };
+    im.src = `assets/frames/${String(i + 1).padStart(4, '0')}.${m.ext || 'webp'}`;
+    return im;
+  });
+  story.classList.add('has-frames'); sizeCanvas();
+}).catch(() => {}); // no frames yet: the SVG story plays instead
+update();
+
+/* ---------- self-check: open index.html#selftest and look at the console ---------- */
+if (location.hash === '#selftest') {
+  const a = (ok, msg) => { if (!ok) throw new Error('selftest: ' + msg) };
+  const rows = parseCSV('a,b\r\n"x, y","say ""hi"""\n\n');
+  a(rows.length === 2 && rows[1][0] === 'x, y' && rows[1][1] === 'say "hi"', 'CSV quotes and CRLF');
+  const ps = toProducts('ID,Name,Price,Sizes,In Stock,Image URL\np1,Romper,$29.50,"0-3m, 3-6m",yes,https://drive.google.com/file/d/abc_1-2/view\np2,Bad,,x,yes,\np1,Dup,10,,yes,\np3,Hat,5,,no,javascript:alert(1)');
+  a(ps.length === 2 && ps[0].price === 2950 && ps[0].sizes[1] === '3-6m', 'product rows, price, sizes, duplicates');
+  a(ps[0].img === 'https://drive.google.com/thumbnail?id=abc_1-2&sz=w1000', 'Drive link');
+  a(ps[1].img === '' && ps[1].stock === false, 'unsafe image dropped, sold out');
+  const s = orderSummary([{ id: 'p1', size: '3-6m', colour: '', qty: 2 }, { id: 'p3', qty: 1 }, { id: 'gone', qty: 1 }], id => ps.find(p => p.id === id));
+  a(s.total === 5900 && s.count === 2 && s.text.includes('• 2× Romper (3-6m) – $59.00') && s.text.includes('Total: $59.00'), 'order total and message');
+  a(orderSummary([], () => null).text === '', 'empty bag sends nothing');
+  console.log('selftest ok');
+}
+</script>
+</body>
+</html>
