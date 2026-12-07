@@ -439,34 +439,73 @@ addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), { 
 const story = $('#story'), cv = $('#cv'), ctx = cv.getContext('2d');
 const beats = [...document.querySelectorAll('.beat')];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let frames = [], progress = 0, ticking = false;
+let frames = [], plate = null, progress = 0, shown = 0, ticking = false, easing = false, drawn = '', edges = null;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
-function sizeCanvas() { const d = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * d; cv.height = innerHeight * d; drawFrame() }
-function drawFrame() {
-  if (!frames.length) return;
-  let i = Math.round((still ? 1 : progress) * (frames.length - 1));
-  while (i > 0 && !frames[i].complete) i--; // show the nearest frame that has loaded
-  const im = frames[i]; if (!im.complete || !im.naturalWidth) return;
-  const w = cv.width, h = cv.height;
-  const iw = im.naturalWidth, ih = im.naturalHeight, phone = innerWidth < 760;
+// Frames are kept as compressed files (frames[i] is a Blob) and decoded off the main thread, for a window
+// around the current one. Drawing an <img>, or createImageBitmap(<img>), decodes on the main thread and stalls the scroll.
+const bitmaps = new Map(), AHEAD = 12;
+function prefetch(c) {
+  for (const [i, bm] of bitmaps) if (Math.abs(i - c) > AHEAD) { bm && bm.close(); bitmaps.delete(i) }
+  for (let d = 0; d <= AHEAD; d++) for (const i of d ? [c + d, c - d] : [c]) {
+    if (i < 0 || i >= frames.length || bitmaps.has(i) || !frames[i]) continue;
+    bitmaps.set(i, null);
+    createImageBitmap(frames[i]).then(bm => {
+      if (bitmaps.get(i) === null && Math.abs(i - target()) <= AHEAD) { bitmaps.set(i, bm); drawFrame() } else bm.close();
+    }, () => bitmaps.delete(i));
+  }
+}
+const target = () => Math.round((still ? 1 : shown) * (frames.length - 1));
+
+// Canvas pixels: the video is 1280px wide, so more than 1x on wide screens only costs speed; phones show it larger, up to 2x.
+function sizeCanvas() {
+  const phone = innerWidth < 760, d = Math.min(devicePixelRatio || 1, phone ? 2 : 1);
+  cv.width = Math.round(innerWidth * d); cv.height = Math.round(innerHeight * d);
+  edges = null; drawn = ''; drawFrame();
+}
+function layout(iw, ih) {
+  const w = cv.width, h = cv.height, phone = innerWidth < 760;
   // phones: a little wider than the screen, below the headline; wide screens: fill the screen
   const s = phone ? w * 1.4 / iw : Math.max(w / iw, h / ih);
-  const dw = iw * s, dh = ih * s, dx = (w - dw) / 2, dy = phone ? h * .6 - dh / 2 : (h - dh) / 2;
-  ctx.drawImage(im, dx, dy, dw, dh);
-  if (dy > 0) {
-    // fill above and below with the edge rows of the last frame (plain background, no bubbles),
-    // fading into the video so bubbles that touch the edge don't end on a hard line
-    const plate = frames[frames.length - 1].naturalWidth ? frames[frames.length - 1] : im, band = dh * .12, n = 12;
-    ctx.drawImage(plate, 0, 0, iw, 1, dx, 0, dw, dy + 1);
-    ctx.drawImage(plate, 0, ih - 1, iw, 1, dx, dy + dh - 1, dw, h - dy - dh + 1);
-    for (let k = 0; k < n; k++) {
-      ctx.globalAlpha = 1 - k / n;
-      ctx.drawImage(plate, 0, 0, iw, 1, dx, dy + band * k / n, dw, band / n + 1);
-      ctx.drawImage(plate, 0, ih - 1, iw, 1, dx, dy + dh - band * (k + 1) / n, dw, band / n + 1);
-    }
-    ctx.globalAlpha = 1;
+  const dw = iw * s, dh = ih * s;
+  return { w, h, dw, dh, dx: (w - dw) / 2, dy: phone ? h * .6 - dh / 2 : (h - dh) / 2 };
+}
+// Above and below the video (phones): the last frame's plain top and bottom rows, fading into the video
+// so bubbles touching the edge don't end on a hard line. Built once per size, drawn as one image.
+function buildEdges(plate) {
+  const iw = plate.width, ih = plate.height, { w, h, dw, dh, dx, dy } = layout(iw, ih);
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'), band = dh * .12, n = 12;
+  g.drawImage(plate, 0, 0, iw, 1, dx, 0, dw, dy + 1);
+  g.drawImage(plate, 0, ih - 1, iw, 1, dx, dy + dh - 1, dw, h - dy - dh + 1);
+  for (let k = 0; k < n; k++) {
+    g.globalAlpha = 1 - k / n;
+    g.drawImage(plate, 0, 0, iw, 1, dx, dy + band * k / n, dw, band / n + 1);
+    g.drawImage(plate, 0, ih - 1, iw, 1, dx, dy + dh - band * (k + 1) / n, dw, band / n + 1);
   }
+  return c;
+}
+function drawFrame() {
+  if (!frames.length) return;
+  const want = target();
+  prefetch(want);
+  // the nearest decoded frame; until one is ready, keep what's on screen
+  let i = -1;
+  for (let d = 0; d <= AHEAD && i < 0; d++) for (const j of [want - d, want + d]) if (bitmaps.get(j)) { i = j; break }
+  if (i < 0 || i + '' === drawn) return;
+  drawn = i + '';
+  const im = bitmaps.get(i), { dw, dh, dx, dy } = layout(im.width, im.height);
+  ctx.drawImage(im, dx, dy, dw, dh);
+  story.classList.add('has-frames'); // swap the still image for the canvas once it has a picture
+  if (dy > 0 && plate) ctx.drawImage(edges || (edges = buildEdges(plate)), 0, 0);
+}
+// Ease the shown frame toward the scroll position, so one wheel step plays several frames instead of jumping.
+function ease() {
+  shown += (progress - shown) * .25;
+  if (Math.abs(progress - shown) < .0008) shown = progress;
+  drawFrame();
+  easing = shown !== progress;
+  if (easing) requestAnimationFrame(ease);
 }
 function update() {
   ticking = false;
@@ -474,22 +513,29 @@ function update() {
   progress = clamp(-r.top / (r.height - innerHeight));
   beats.forEach((b, i) => b.classList.toggle('on', progress < +b.dataset.to && (i === 0 || progress >= +beats[i - 1].dataset.to)));
   $('#cue').style.opacity = progress > .03 ? 0 : 1;
-  drawFrame();
+  if (still) shown = progress;
+  if (!easing && shown !== progress) { easing = true; requestAnimationFrame(ease) }
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update) } }, { passive: true });
 addEventListener('resize', () => { sizeCanvas(); update() });
 
 fetch('assets/frames/manifest.json').then(r => r.ok ? r.json() : Promise.reject()).then(m => {
-  if (!(m.count > 0)) return;
-  frames = Array.from({ length: m.count }, (_, i) => {
-    const im = new Image(); im.decoding = 'async';
-    im.onload = () => { if (Math.abs(i - Math.round(progress * (m.count - 1))) < 3) drawFrame() };
-    im.src = `assets/frames/${String(i + 1).padStart(4, '0')}.${m.ext || 'webp'}`;
-    return im;
+  if (!(m.count > 0) || !window.createImageBitmap) return;
+  frames = new Array(m.count).fill(null);
+  const url = i => `assets/frames/${String(i + 1).padStart(4, '0')}.${m.ext || 'webp'}`;
+  const load = i => fetch(url(i)).then(r => r.ok ? r.blob() : Promise.reject()).then(b => {
+    frames[i] = b;
+    if (i === m.count - 1) createImageBitmap(b).then(bm => { plate = bm; edges = null; drawn = ''; drawFrame() });
+    if (Math.abs(i - target()) <= AHEAD) drawFrame();
   });
-  story.classList.add('has-frames'); sizeCanvas();
+  // the first frame shows before the canvas replaces the still image; then the rest, a few at a time
+  sizeCanvas();
+  load(0).then(() => {
+    let next = 1; const worker = () => next < m.count ? load(next++).catch(() => {}).then(worker) : null;
+    for (let k = 0; k < 6; k++) worker();
+  }).catch(() => {});
 }).catch(() => {}); // frames can't load (e.g. opened as a file): the last frame shows as a still image
-update();
+update(); shown = progress;
 
 /* ---------- self-check: open index.html#selftest and look at the console ---------- */
 if (location.hash === '#selftest') {
