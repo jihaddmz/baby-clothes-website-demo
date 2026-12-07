@@ -5,85 +5,86 @@ Headlines are added by the website, so the video has **no text**.
 
 **No cut-outs:** every prompt keeps the same seamless cream background (`#f7f1e8`, the page colour) in every frame, so the frames blend straight into the page. Don't remove the background colour line from any prompt.
 
-Pick one of the five concepts below. Each comes with four headlines that match its beats; tell me which one you pick and I'll swap the headlines on the site.
-
 ## Shared style (already written into every prompt below)
 
-> Premium stylised 3D animation, soft high-end toy-like render with subsurface scattering, plush felt, knitted wool and puffy cotton textures, rounded shapes, tiny visible stitches, shallow depth of field, soft global illumination and gentle rim light, pastel palette of powder blue, blush pink, sage green and oat. Seamless matte warm cream background (#f7f1e8) that is identical in every frame, no horizon, no floor line, soft contact shadows only. One continuous shot with no cuts. The subject stays centred, filling about 45% of the frame width, and the top third of the frame is always empty background. No text, no logos, no hands, no people, no babies.
+> Premium stylised 3D animation, soft high-end toy-like render with subsurface scattering, smooth matte and satin materials, rounded shapes, shallow depth of field, soft global illumination and gentle rim light, pastel palette of powder blue, blush pink, sage green and oat. The baby clothes look real and soft, with fine fabric detail and small snap buttons. Seamless matte warm cream background (#f7f1e8) that is identical in every frame, no horizon, no floor line, soft contact shadows only. One continuous shot with no cuts. The subject stays centred, filling about 45% of the frame width, and the top third of the frame is always empty background. No text, no logos, no hands, no people, no babies.
 
 ---
 
-## 1. The Cloud Mobile *(recommended: most "baby", most 3D)*
+Pick one of these five concepts. Each comes with four headlines that match its beats; tell me which one you pick and I'll swap the headlines on the site.
 
-> Premium stylised 3D animation, soft high-end toy-like render with subsurface scattering, plush felt, knitted wool and puffy cotton textures, rounded shapes, tiny visible stitches, shallow depth of field, soft global illumination and gentle rim light, pastel palette of powder blue, blush pink, sage green and oat. Seamless matte warm cream background (#f7f1e8) that is identical in every frame, no horizon, no floor line, soft contact shadows only. One continuous shot with no cuts. The subject stays centred, filling about 45% of the frame width, and the top third of the frame is always empty background. No text, no logos, no hands, no people, no babies. Camera: a very slow, smooth 40° orbit around the subject from left to right, at eye level, never zooming.
->
-> **0–2 s:** A dreamy 3D baby crib mobile hangs from above the frame: a puffy white cloud, a crescent moon and three little stars made of felt, turning slowly on thin threads.
->
-> **2–4 s:** As the mobile turns, each felt shape softly unravels into a ribbon of pastel yarn: blush, powder blue and sage strands spiral gracefully around the centre.
->
-> **4–6 s:** The strands knit themselves, stitch by stitch, into new hanging pieces: the cloud becomes a powder-blue baby onesie with snap buttons, the moon a sage knit bonnet, the stars a pair of oat knit booties.
->
-> **6–8 s:** The finished mobile of tiny clothes sways gently and comes to rest, a few cotton puffs drifting around it like little clouds. The final frame holds still.
+## 1. Bubble Pop *(recommended: most eye-catching, easiest for Flow to get right)*
 
-Headlines: **1. Dreamed up softly.** · **2. Spun from the softest yarn.** · **3. Stitched with love.** · **Little outfits, big cuddles.**
+> Premium stylised 3D animation, soft high-end toy-like render with subsurface scattering, smooth matte and satin materials, rounded shapes, shallow depth of field, soft global illumination and gentle rim light, pastel palette of powder blue, blush pink, sage green and oat. The baby clothes look real and soft, with fine fabric detail and small snap buttons. Seamless matte warm cream background (#f7f1e8) that is identical in every frame, no horizon, no floor line, soft contact shadows only. One continuous shot with no cuts. The subject stays centred, filling about 45% of the frame width, and the top third of the frame is always empty background. No text, no logos, no hands, no people, no babies. Camera: a very slow, smooth 40° orbit around the subject at eye level, never zooming.
+>
+> **0–2 s:** Large shiny soap bubbles with pastel rainbow reflections float slowly upward into the centre of the frame, wobbling gently.
+>
+> **2–4 s:** Inside each bubble a tiny piece of baby clothing turns slowly: a powder-blue onesie, a sage bonnet, a pair of blush booties.
+>
+> **4–6 s:** One by one the bubbles pop in slow motion with a soft sparkle of droplets, and each piece of clothing floats free and drifts toward the centre.
+>
+> **6–8 s:** The pieces settle together into one complete outfit hanging on a small wooden hanger: onesie in the middle, bonnet above it, booties below, with two small bubbles still drifting past. The final frame holds still.
 
-## 2. The Yarn Ball
+Headlines: **1. Light as a bubble.** · **2. Little treasures inside.** · **3. Pop! Here's soft.** · **It all comes together.**
 
-> Premium stylised 3D animation, soft high-end toy-like render with subsurface scattering, plush felt, knitted wool and puffy cotton textures, rounded shapes, tiny visible stitches, shallow depth of field, soft global illumination and gentle rim light, pastel palette of powder blue, blush pink, sage green and oat. Seamless matte warm cream background (#f7f1e8) that is identical in every frame, no horizon, no floor line, soft contact shadows only. One continuous shot with no cuts. The subject stays centred, filling about 45% of the frame width, and the top third of the frame is always empty background. No text, no logos, no hands, no people, no babies. Camera: a slow push-in combined with a gentle 30° orbit, ending on a calm frontal view.
->
-> **0–2 s:** A big glossy blush-pink ball of chunky wool rolls in from the right and stops in the centre, bouncing softly once.
->
-> **2–4 s:** The ball unravels in slow motion; the strand lifts into the air and loops in elegant spirals, with smaller powder-blue and sage strands joining it.
->
-> **4–6 s:** In macro detail, the strands knit themselves row by row, visible loops forming, into a tiny 3D baby onesie floating upright, the knit pattern catching the rim light.
->
-> **6–8 s:** A matching bonnet and booties knit themselves beside it and the onesie settles onto a small wooden hanger with a ribbon. The final frame holds still.
+## 2. Growing Up (fits the Shop by age section)
 
-Headlines: **1. It starts with one soft strand.** · **2. Gently spun.** · **3. Knitted stitch by stitch.** · **Ready for tiny hugs.**
+> Premium stylised 3D animation, soft high-end toy-like render with subsurface scattering, smooth matte and satin materials, rounded shapes, shallow depth of field, soft global illumination and gentle rim light, pastel palette of powder blue, blush pink, sage green and oat. The baby clothes look real and soft, with fine fabric detail and small snap buttons. Seamless matte warm cream background (#f7f1e8) that is identical in every frame, no horizon, no floor line, soft contact shadows only. One continuous shot with no cuts. The subject stays centred, filling about 45% of the frame width, and the top third of the frame is always empty background. No text, no logos, no hands, no people, no babies. Camera: a slow continuous 90° orbit around a turntable, smooth and steady.
+>
+> **0–2 s:** A small round pastel-blue turntable rotates slowly in the centre. On it stands a tiny newborn onesie on an invisible form, as if worn by an invisible baby, with a soft little bonnet.
+>
+> **2–4 s:** The outfit grows smoothly in size and transforms into a baby outfit: sage bunny-ear overalls over a striped top, with little booties.
+>
+> **4–6 s:** It grows again and transforms into a toddler outfit: a blush knitted sweater, soft oat trousers and tiny sneakers.
+>
+> **6–8 s:** Three small pastel turntables slide in side by side, showing the newborn, baby and toddler outfits together, slowly rotating. The final frame holds still.
 
-## 3. The Gift Box
+Headlines: **1. From the very first day.** · **2. Through every wobble.** · **3. To their first big steps.** · **Soft at every size.**
 
-> Premium stylised 3D animation, soft high-end toy-like render with subsurface scattering, plush felt, knitted wool and puffy cotton textures, rounded shapes, tiny visible stitches, shallow depth of field, soft global illumination and gentle rim light, pastel palette of powder blue, blush pink, sage green and oat. Seamless matte warm cream background (#f7f1e8) that is identical in every frame, no horizon, no floor line, soft contact shadows only. One continuous shot with no cuts. The subject stays centred, filling about 45% of the frame width, and the top third of the frame is always empty background. No text, no logos, no hands, no people, no babies. Camera: locked off, slightly above, 35° looking down; no movement.
->
-> **0–2 s:** A round pastel-blue gift box with a big satin bow sits in the centre on the cream background. The bow unties itself in slow motion.
->
-> **2–4 s:** The lid pops up and floats away upward; a burst of puffy cotton clouds rises out of the box and hovers above it.
->
-> **4–6 s:** From inside the clouds, a baby onesie, a knit bonnet and a pair of booties float out one by one, unfolding in the air and slowly turning to show front and back.
->
-> **6–8 s:** The clothes settle into a neat arrangement standing above the open box, with the clouds drifting gently around them. The final frame holds still.
+## 3. Toy Blocks
 
-Headlines: **1. A little gift of soft.** · **2. Open the clouds.** · **3. Everything they need.** · **Welcome home, little one.**
+> Premium stylised 3D animation, soft high-end toy-like render with subsurface scattering, smooth matte and satin materials, rounded shapes, shallow depth of field, soft global illumination and gentle rim light, pastel palette of powder blue, blush pink, sage green and oat. The baby clothes look real and soft, with fine fabric detail and small snap buttons. Seamless matte warm cream background (#f7f1e8) that is identical in every frame, no horizon, no floor line, soft contact shadows only. One continuous shot with no cuts. The subject stays centred, filling about 45% of the frame width, and the top third of the frame is always empty background. No text, no logos, no hands, no people, no babies. Camera: locked off, slightly above, 30° looking down; no movement.
+>
+> **0–2 s:** Three big glossy pastel toy blocks (blue, pink, sage) with rounded edges tumble in slow motion into the centre and stack themselves into a little tower.
+>
+> **2–4 s:** The tower spins once, and each block slowly unfolds open like a box, its sides opening like petals.
+>
+> **4–6 s:** From each open block a piece of baby clothing rises out and unfolds in the air: a onesie, a bonnet, a pair of booties.
+>
+> **6–8 s:** The clothes arrange themselves into one floating outfit above the three open blocks, which sit neatly in a row below. The final frame holds still.
 
-## 4. The Folding Fabric
+Headlines: **1. Little building blocks.** · **2. Open them up.** · **3. Something soft inside.** · **Built for play, made for cuddles.**
 
-> Premium stylised 3D animation, soft high-end toy-like render with subsurface scattering, plush felt, knitted wool and puffy cotton textures, rounded shapes, tiny visible stitches, shallow depth of field, soft global illumination and gentle rim light, pastel palette of powder blue, blush pink, sage green and oat. Seamless matte warm cream background (#f7f1e8) that is identical in every frame, no horizon, no floor line, soft contact shadows only. One continuous shot with no cuts. The subject stays centred, filling about 45% of the frame width, and the top third of the frame is always empty background. No text, no logos, no hands, no people, no babies. Camera: a slow 60° orbit around the subject, smooth and steady.
->
-> **0–2 s:** A single square of soft powder-blue cotton fabric floats in mid-air, rippling in a gentle breeze like a flag.
->
-> **2–4 s:** The fabric folds itself like origami, crisp but soft creases forming, panels tucking and turning.
->
-> **4–6 s:** The folds open up into a perfectly shaped 3D baby onesie with tiny snap buttons; a small square of sage fabric folds into a bonnet beside it.
->
-> **6–8 s:** Two blush squares fold into a pair of booties, and all three pieces float together in a soft cluster, gently bobbing. The final frame holds still.
+## 4. Balloon Delivery
 
-Headlines: **1. One soft square.** · **2. Folded with care.** · **3. Shaped for tiny bodies.** · **It all comes together.**
+> Premium stylised 3D animation, soft high-end toy-like render with subsurface scattering, smooth matte and satin materials, rounded shapes, shallow depth of field, soft global illumination and gentle rim light, pastel palette of powder blue, blush pink, sage green and oat. The baby clothes look real and soft, with fine fabric detail and small snap buttons. Seamless matte warm cream background (#f7f1e8) that is identical in every frame, no horizon, no floor line, soft contact shadows only. One continuous shot with no cuts. The subject stays centred, filling about 45% of the frame width, and the top third of the frame is always empty background. No text, no logos, no hands, no people, no babies. Camera: a slow upward tilt with a gentle 20° orbit, ending frontal.
+>
+> **0–2 s:** A bunch of glossy pastel balloons floats up from below the frame, carrying a small woven basket on satin ribbons.
+>
+> **2–4 s:** The basket rises into the centre and stops, swaying gently; its lid opens on its own.
+>
+> **4–6 s:** A baby onesie, a bonnet and a pair of booties float up out of the basket, each tied to its own tiny balloon, and turn slowly to show front and back.
+>
+> **6–8 s:** The outfit gathers into one arrangement above the basket, the balloons bobbing softly around it. The final frame holds still.
 
-## 5. The Cotton Cloud Rain
+Headlines: **1. Something sweet is on its way.** · **2. Special delivery.** · **3. Unwrapped with care.** · **Welcome home, little one.**
 
-> Premium stylised 3D animation, soft high-end toy-like render with subsurface scattering, plush felt, knitted wool and puffy cotton textures, rounded shapes, tiny visible stitches, shallow depth of field, soft global illumination and gentle rim light, pastel palette of powder blue, blush pink, sage green and oat. Seamless matte warm cream background (#f7f1e8) that is identical in every frame, no horizon, no floor line, soft contact shadows only. One continuous shot with no cuts. The subject stays centred, filling about 45% of the frame width, and the top third of the frame is always empty background. No text, no logos, no hands, no people, no babies. Camera: a slow upward tilt and 20° orbit, ending frontal.
->
-> **0–2 s:** A big fluffy 3D cotton cloud with a soft, sleepy smile floats in the centre, puffing gently.
->
-> **2–4 s:** It rains slowly, but the drops are tiny pastel cotton balls that bounce softly below the cloud.
->
-> **4–6 s:** The cotton balls gather and spin together into a little powder-blue baby onesie that rises up toward the cloud.
->
-> **6–8 s:** The cloud gently holds the onesie on a wooden hanger hooked underneath it, while a bonnet and booties float up to join it. The final frame holds still.
+## 5. The Tiny Nursery
 
-Headlines: **1. Soft as a cloud.** · **2. Made of the gentlest cotton.** · **3. Gathered into something sweet.** · **Little Cloud.**
+> Premium stylised 3D animation, soft high-end toy-like render with subsurface scattering, smooth matte and satin materials, rounded shapes, shallow depth of field, soft global illumination and gentle rim light, pastel palette of powder blue, blush pink, sage green and oat. The baby clothes look real and soft, with fine fabric detail and small snap buttons. Seamless matte warm cream background (#f7f1e8) that is identical in every frame, no horizon, no floor line, soft contact shadows only. One continuous shot with no cuts. The subject stays centred, filling about 45% of the frame width, and the top third of the frame is always empty background. No text, no logos, no hands, no people, no babies. Camera: a slow 60° orbit around a floating miniature room, like a diorama.
+>
+> **0–2 s:** A small cube-shaped pastel nursery room with two walls floats in the centre: a crib, a round rug, a little window with a moon.
+>
+> **2–4 s:** A tiny wooden wardrobe in the room opens its doors on its own and warm light spills out.
+>
+> **4–6 s:** Baby clothes fly out of the wardrobe one by one, a onesie, a bonnet and booties, and float above the room, growing larger as they come toward the camera.
+>
+> **6–8 s:** The outfit settles in mid-air above the little nursery, which now glows softly like a night light. The final frame holds still.
+
+Headlines: **1. A little room of their own.** · **2. Open the wardrobe.** · **3. Out comes the soft stuff.** · **Dressed for sweet dreams.**
 
 ---
+
 
 ## Tips for a better take
 - **Consistent look:** make a first image and a last image in Flow (Text to Image, same style block), then use **Frames to Video** with them as start and end frames and the same prompt.
