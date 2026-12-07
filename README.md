@@ -1,10 +1,10 @@
 # Little Cloud — baby clothes demo
 
-Single-page shop for organic baby clothes: a pinned scroll story (cotton → yarn → onesie → full outfit), products by age, a bag, and ordering on WhatsApp.
+Single-page shop for organic baby clothes: a pinned scroll story (baby clothes float in on soap bubbles, the bubbles pop and the pieces come together into one outfit), products by age, a bag, and ordering on WhatsApp.
 
 Open `index.html` through any static server (e.g. `python3 -m http.server`) or host it on Netlify / GitHub Pages. No build step.
 
-- **Scroll story:** until the Flow video frames exist, a drawn SVG version plays. See [FLOW_PROMPTS.md](FLOW_PROMPTS.md) to make the video and export the frames.
+- **Scroll story:** 190 frames from the Google Flow "Bubble Pop" video in `assets/frames/`, drawn on a canvas as you scroll. If the frames can't load (for example when `index.html` is opened as a file), the last frame shows as a still image. To use a new video, see [FLOW_PROMPTS.md](FLOW_PROMPTS.md).
 - **Bag:** kept in the visitor's browser. **Order on WhatsApp** opens a chat with `+961 81 909 560` and the order already written, with prices taken from the current product list. Change the number in `WHATSAPP` near the top of the script.
 - **Self-check:** open `index.html#selftest` and look for `selftest ok` in the browser console.
 

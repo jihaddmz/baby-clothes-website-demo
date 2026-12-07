@@ -13,7 +13,7 @@ Headlines are added by the website, so the video has **no text**.
 
 Pick one of these five concepts. Each comes with four headlines that match its beats; tell me which one you pick and I'll swap the headlines on the site.
 
-## 1. Bubble Pop *(recommended: most eye-catching, easiest for Flow to get right)*
+## 1. Bubble Pop *(in use on the site)*
 
 > Premium stylised 3D animation, soft high-end toy-like render with subsurface scattering, smooth matte and satin materials, rounded shapes, shallow depth of field, soft global illumination and gentle rim light, pastel palette of powder blue, blush pink, sage green and oat. The baby clothes look real and soft, with fine fabric detail and small snap buttons. Seamless matte warm cream background (#f7f1e8) that is identical in every frame, no horizon, no floor line, soft contact shadows only. One continuous shot with no cuts. The subject stays centred, filling about 45% of the frame width, and the top third of the frame is always empty background. No text, no logos, no hands, no people, no babies. Camera: a very slow, smooth 40° orbit around the subject at eye level, never zooming.
 >
@@ -96,11 +96,11 @@ Headlines: **1. A little room of their own.** · **2. Open the wardrobe.** · **
 Save the video as `story.mp4` in this folder, then:
 
 ```bash
-mkdir -p assets/frames && ffmpeg -i story.mp4 -an -vf "fps=24,scale=1600:-1" -c:v libwebp -quality 75 assets/frames/%04d.webp
+mkdir -p assets/frames && ffmpeg -i story.mp4 -an -c:v libwebp -quality 72 assets/frames/%04d.webp
 ```
 
 ```bash
 echo "{\"count\": $(ls assets/frames/*.webp | wc -l), \"ext\": \"webp\"}" > assets/frames/manifest.json
 ```
 
-Reload the page: the canvas story replaces the drawn fallback. If a headline sits on the wrong moment, change the `data-to` values on the `.beat` elements in `index.html` (each is the scroll point, 0–1, where that headline ends).
+Reload the page to see the new frames. The video's own background colour can differ from the page: the site fills around it with the background from the video's last frame. If a headline sits on the wrong moment, change the `data-to` values on the `.beat` elements in `index.html` (each is the scroll point, 0–1, where that headline ends).
