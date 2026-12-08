@@ -2,7 +2,7 @@
 // then: ffmpeg -framerate 30 -i <out-dir>/%05d.jpg -c:v libx264 -crf 18 -pix_fmt yuv420p -movflags +faststart promo/little-cloud-pitch.mp4
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
-const [, , cap, out, a = 0, b = 989] = process.argv;
+const [, , cap, out, a = 0, b = 1019] = process.argv;
 (async () => {
   fs.mkdirSync(out, { recursive: true });
   const mac = JSON.parse(fs.readFileSync(path.join(cap, 'mac/meta.json'))), phone = JSON.parse(fs.readFileSync(path.join(cap, 'phone/meta.json')));

@@ -1,9 +1,12 @@
 // Records the live site frame by frame on a virtual clock, so the hero film, CSS animations,
 // scrolling and taps come out smooth and exactly timed (a real-time screen capture would stutter).
-// usage: node promo/capture.js mac|phone <site-url> <out-dir>
+// usage: node promo/capture.js mac|phone <site-url> <out-dir> <hero-frames-dir>
+// hero frames: ffmpeg -i assets/hero.mp4 -q:v 2 -start_number 0 <dir>/%03d.jpg
+// (headless Chromium leaves a seeked <video> blank in screenshots, so the film is shown as these frames instead)
 const { chromium, devices } = require('playwright');
 const fs = require('fs');
-const [, , which, url, out] = process.argv;
+const [, , which, url, out, heroDir] = process.argv;
+const heroCount = fs.readdirSync(heroDir).filter(f => f.endsWith('.jpg')).length;
 const FPS = 30, DUR = +process.env.DUR || 26; // seconds of device footage
 const phone = which === 'phone';
 
@@ -40,10 +43,14 @@ const phone = which === 'phone';
     document.querySelectorAll('img[loading=lazy]').forEach(i => i.loading = 'eager');
     await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r })));
   });
+  await p.route('**/__hero/*', r => r.fulfill({ path: `${heroDir}/${r.request().url().split('/').pop()}`, contentType: 'image/jpeg' }));
+  // an <img> laid out exactly like the video takes its place
   await p.evaluate(async () => {
-    const v = document.querySelector('#vid');
-    if (v.readyState < 3) await new Promise(r => v.addEventListener('canplaythrough', r, { once: true }));
-    v.pause(); v.currentTime = 0; scrollTo(0, 0);
+    const v = document.querySelector('#vid'), cs = getComputedStyle(v), img = new Image();
+    for (const k of ['position', 'top', 'left', 'right', 'bottom', 'width', 'height', 'objectFit', 'aspectRatio', 'maskImage', 'webkitMaskImage']) img.style[k] = cs[k];
+    img.style.display = 'block'; img.id = 'heroFrame';
+    v.pause(); v.removeAttribute('src'); v.load(); v.after(img); v.style.display = 'none';
+    img.src = '/__hero/000.jpg'; await img.decode(); scrollTo(0, 0);
   });
   await p.evaluate(() => __tick(0, true)); // headline rise and the rest start from zero
 
@@ -79,10 +86,10 @@ const phone = which === 'phone';
       if (phone) await p.locator(tap[1]).first().tap(); else await p.locator(tap[1]).first().click();
     }
     await p.evaluate(y => scrollTo(0, y), Math.round(scrollAt(T)));
-    const vt = Math.min(T, 7.9);
-    if (vt !== lastVideo) {
-      lastVideo = vt;
-      await p.evaluate(t => new Promise(r => { const v = document.querySelector('#vid'); if (!v) return r(); v.addEventListener('seeked', () => requestAnimationFrame(() => r()), { once: true }); v.currentTime = t }), vt);
+    const hf = Math.min(Math.floor(T * 24), heroCount - 1); // the film is 24 fps and plays once
+    if (hf !== lastVideo) {
+      lastVideo = hf;
+      await p.evaluate(async src => { const i = document.querySelector('#heroFrame'); i.src = src; await i.decode() }, `/__hero/${String(hf).padStart(3, '0')}.jpg`);
     }
     if (f) await p.evaluate(ms => __tick(ms), 1000 / FPS);
     await p.screenshot({ path: `${out}/${String(f).padStart(5, '0')}.jpg`, type: 'jpeg', quality: 92 });
