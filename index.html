@@ -66,7 +66,32 @@ nav ul a:hover{color:var(--ink)}
 .cue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font-size:13px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase;transition:opacity .4s}
 .cue::after{content:"";display:block;width:1.5px;height:28px;margin:8px auto 0;background:var(--ink);animation:cue 1.8s infinite;transform-origin:top}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
-@media(prefers-reduced-motion:reduce){.beat{transition:opacity .2s;transform:none}.cue::after{animation:none}html{scroll-behavior:auto}}
+/* video hero: the Flow video plays once on load and rests on the finished outfit */
+.vhero{position:relative;height:100svh;min-height:600px;display:flex;align-items:center;overflow:hidden;background:#ecd0a8}
+.vhero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vhero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(240,222,194,.65),transparent 45%),linear-gradient(transparent 82%,var(--cream))}
+.vtext,.vhero .cue{position:relative;z-index:1}
+.vhero .cue{position:absolute}
+.vtext{width:100%}
+.vtext>*{max-width:470px}
+.vhero h1{font-size:clamp(44px,5.6vw,80px)}
+.vhero h1 span{display:block;overflow:hidden;padding-bottom:.1em}
+.vhero h1 span b{display:block;font-weight:inherit;transform:translateY(110%);animation:rise 1.1s cubic-bezier(.2,.8,.2,1) .2s forwards}
+.vhero h1 span:nth-child(2) b{animation-delay:.35s;color:#4f7aa0}
+.vhero p{max-width:400px;color:#4a4d57;font-size:18px;margin:18px 0 28px;opacity:0;animation:fade 1s .8s forwards}
+.vhero .cta{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fade 1s 1s forwards}
+@keyframes rise{to{transform:none}}
+@keyframes fade{to{opacity:1}}
+/* phones: the video sits in a square above the headline, faded into the background */
+@media(max-width:760px){
+  .vhero{height:auto;min-height:100svh;flex-direction:column;justify-content:flex-start;padding:68px 0 56px;background:linear-gradient(#e7c697,#f2dab4 55%,var(--cream))}
+  .vhero video{position:relative;inset:auto;height:auto;aspect-ratio:1;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 84%,transparent)}
+  .vhero::after,.vhero .cue{display:none}
+  .vtext{text-align:center}
+  .vtext>*{margin-inline:auto}
+  .vhero .cta{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){.beat{transition:opacity .2s;transform:none}.cue::after{animation:none}html{scroll-behavior:auto}.vhero h1 span b,.vhero p,.vhero .cta{animation:none;transform:none;opacity:1}}
 
 /* bands */
 .band{padding:clamp(72px,11vw,130px) 0}
@@ -170,6 +195,15 @@ dialog.bag::backdrop{background:rgba(43,47,58,.4)}
 </div></nav>
 
 <main id="top">
+<header class="vhero" id="vhero">
+  <video id="vid" muted playsinline preload="auto" poster="assets/frames/0001.webp" aria-hidden="true"></video>
+  <div class="wrap vtext">
+    <h1><span><b>Light as a bubble.</b></span><span><b>Soft as a cloud.</b></span></h1>
+    <p>Organic cotton clothes for newborns, babies and toddlers, gentle on the tiniest skin.</p>
+    <div class="cta"><a class="btn" href="#shop">Shop the collection</a><a class="btn ghost" href="#gifts">Gift sets</a></div>
+  </div>
+  <div class="cue">Scroll</div>
+</header>
 <section class="story" id="story" aria-label="Baby clothes floating in bubbles come together into one outfit">
   <div class="pin">
     <canvas id="cv" aria-hidden="true"></canvas>
@@ -435,130 +469,145 @@ if (SHEET_CSV_URL) fetch(SHEET_CSV_URL).then(r => r.ok ? r.text() : Promise.reje
 const nav = $('#nav');
 addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), { passive: true });
 
-/* ---------- scroll story ---------- */
-const story = $('#story'), cv = $('#cv'), ctx = cv.getContext('2d');
-const beats = [...document.querySelectorAll('.beat')];
+/* ---------- hero ---------- */
+// Which hero to show: 'video' plays the Flow video once when the page opens; 'scroll' is the scroll-driven story.
+// index.html?hero=scroll (or ?hero=video) overrides it, to compare the two.
+const HERO_DEFAULT = 'video';
+const HERO = new URLSearchParams(location.search).get('hero') || HERO_DEFAULT;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let frames = [], plate = null, progress = 0, shown = 0, ticking = false, easing = false, drawn = '', edges = null;
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-
-// Frames are kept as compressed files (frames[i] is a Blob) and decoded off the main thread, for a window
-// around the current one. Drawing an <img>, or createImageBitmap(<img>), decodes on the main thread and stalls the scroll.
-const bitmaps = new Map(), AHEAD = 12;
-// The downloaded frame closest to c (c itself once it has arrived): what to show while the frames around c are still on their way.
-function nearest(c) {
-  for (let d = 0; d < frames.length; d++) for (const j of [c - d, c + d]) if (frames[j]) return j;
-  return -1;
+if (HERO === 'scroll') $('#vhero').remove();
+else {
+  $('#story').remove();
+  const v = $('#vid'), end = () => { v.poster = 'assets/frames/0190.webp' }; // the finished outfit
+  if (still) end();
+  else { v.src = 'assets/hero.mp4'; v.play().catch(end) } // autoplay refused (e.g. low-power mode): show the end frame
 }
-function prefetch(c) {
-  const stand = nearest(c);
-  for (const [i, bm] of bitmaps) if (Math.abs(i - c) > AHEAD && i !== stand) { bm && bm.close(); bitmaps.delete(i) }
-  const want = [c];
-  for (let d = 1; d <= AHEAD; d++) want.push(c + d, c - d);
-  want.push(stand);
-  for (const i of want) {
-    if (i < 0 || i >= frames.length || bitmaps.has(i) || !frames[i]) continue;
-    bitmaps.set(i, null);
-    createImageBitmap(frames[i]).then(bm => {
-      if (bitmaps.get(i) === null) { bitmaps.set(i, bm); drawFrame() } else bm.close(); // undefined: dropped while decoding
-    }, () => bitmaps.delete(i));
+
+/* ---------- scroll story ---------- */
+if (HERO === 'scroll') {
+  const story = $('#story'), cv = $('#cv'), ctx = cv.getContext('2d');
+  const beats = [...document.querySelectorAll('.beat')];
+  let frames = [], plate = null, progress = 0, shown = 0, ticking = false, easing = false, drawn = '', edges = null;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+  // Frames are kept as compressed files (frames[i] is a Blob) and decoded off the main thread, for a window
+  // around the current one. Drawing an <img>, or createImageBitmap(<img>), decodes on the main thread and stalls the scroll.
+  const bitmaps = new Map(), AHEAD = 12;
+  // The downloaded frame closest to c (c itself once it has arrived): what to show while the frames around c are still on their way.
+  function nearest(c) {
+    for (let d = 0; d < frames.length; d++) for (const j of [c - d, c + d]) if (frames[j]) return j;
+    return -1;
   }
-}
-const target = () => Math.round((still ? 1 : shown) * (frames.length - 1));
-
-// Canvas pixels: the video is 1280px wide, so more than 1x on wide screens only costs speed; phones show it larger, up to 2x.
-function sizeCanvas() {
-  const phone = innerWidth < 760, d = Math.min(devicePixelRatio || 1, phone ? 2 : 1);
-  cv.width = Math.round(innerWidth * d); cv.height = Math.round(innerHeight * d);
-  edges = null; drawn = ''; drawFrame();
-}
-function layout(iw, ih) {
-  const w = cv.width, h = cv.height, phone = innerWidth < 760;
-  // phones: a little wider than the screen, below the headline; wide screens: fill the screen
-  const s = phone ? w * 1.4 / iw : Math.max(w / iw, h / ih);
-  const dw = iw * s, dh = ih * s;
-  return { w, h, dw, dh, dx: (w - dw) / 2, dy: phone ? h * .6 - dh / 2 : (h - dh) / 2 };
-}
-// Above and below the video (phones): the last frame's plain top and bottom rows, fading into the video
-// so bubbles touching the edge don't end on a hard line. Built once per size, drawn as one image.
-function buildEdges(plate) {
-  const iw = plate.width, ih = plate.height, { w, h, dw, dh, dx, dy } = layout(iw, ih);
-  const c = document.createElement('canvas'); c.width = w; c.height = h;
-  const g = c.getContext('2d'), band = dh * .12, n = 12;
-  g.drawImage(plate, 0, 0, iw, 1, dx, 0, dw, dy + 1);
-  g.drawImage(plate, 0, ih - 1, iw, 1, dx, dy + dh - 1, dw, h - dy - dh + 1);
-  for (let k = 0; k < n; k++) {
-    g.globalAlpha = 1 - k / n;
-    g.drawImage(plate, 0, 0, iw, 1, dx, dy + band * k / n, dw, band / n + 1);
-    g.drawImage(plate, 0, ih - 1, iw, 1, dx, dy + dh - band * (k + 1) / n, dw, band / n + 1);
-  }
-  return c;
-}
-function drawFrame() {
-  if (!frames.length) return;
-  const want = target();
-  prefetch(want);
-  // the nearest decoded frame; while none near is downloaded yet, the closest one that is; else keep what's on screen
-  let i = -1;
-  for (let d = 0; d <= AHEAD && i < 0; d++) for (const j of [want - d, want + d]) if (bitmaps.get(j)) { i = j; break }
-  if (i < 0 && bitmaps.get(nearest(want))) i = nearest(want);
-  if (i < 0 || i + '' === drawn) return;
-  drawn = i + '';
-  const im = bitmaps.get(i), { dw, dh, dx, dy } = layout(im.width, im.height);
-  ctx.drawImage(im, dx, dy, dw, dh);
-  story.classList.add('has-frames'); // swap the still image for the canvas once it has a picture
-  if (dy > 0 && plate) ctx.drawImage(edges || (edges = buildEdges(plate)), 0, 0);
-}
-// Ease the shown frame toward the scroll position, so one wheel step plays several frames instead of jumping.
-function ease() {
-  shown += (progress - shown) * .25;
-  if (Math.abs(progress - shown) < .0008) shown = progress;
-  drawFrame();
-  easing = shown !== progress;
-  if (easing) requestAnimationFrame(ease);
-}
-function update() {
-  ticking = false;
-  const r = story.getBoundingClientRect();
-  progress = clamp(-r.top / (r.height - innerHeight));
-  beats.forEach((b, i) => b.classList.toggle('on', progress < +b.dataset.to && (i === 0 || progress >= +beats[i - 1].dataset.to)));
-  $('#cue').style.opacity = progress > .03 ? 0 : 1;
-  if (still) shown = progress;
-  if (!easing && shown !== progress) { easing = true; requestAnimationFrame(ease) }
-}
-addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update) } }, { passive: true });
-addEventListener('resize', () => { sizeCanvas(); update() });
-
-// Without the frames (e.g. index.html opened as a file) the finished outfit stays as a still image.
-const showLast = () => { $('#still').src = 'assets/frames/0190.webp' };
-if (still) showLast();
-fetch('assets/frames/manifest.json').then(r => r.ok ? r.json() : Promise.reject()).then(m => {
-  if (!(m.count > 0) || !window.createImageBitmap) return showLast();
-  frames = new Array(m.count).fill(null);
-  const url = i => `assets/frames/${String(i + 1).padStart(4, '0')}.${m.ext || 'webp'}`;
-  const requested = new Uint8Array(m.count), STEP = 6, last = m.count - 1;
-  // Download order, re-chosen for every file: the frames just ahead of the visitor first; then every 6th frame
-  // (and the last, which the phone edges use) so any scroll position has a close frame early; then the rest, nearest first.
-  const nextToLoad = () => {
-    const c = target(); let best = -1, bestCost = Infinity;
-    for (let i = 0; i < m.count; i++) {
-      if (requested[i]) continue;
-      const dist = i >= c ? i - c : (c - i) * 2; // visitors mostly scroll down
-      const cost = dist <= AHEAD ? dist : (i % STEP && i !== last ? 2000 : 1000) + dist;
-      if (cost < bestCost) { bestCost = cost; best = i }
+  function prefetch(c) {
+    const stand = nearest(c);
+    for (const [i, bm] of bitmaps) if (Math.abs(i - c) > AHEAD && i !== stand) { bm && bm.close(); bitmaps.delete(i) }
+    const want = [c];
+    for (let d = 1; d <= AHEAD; d++) want.push(c + d, c - d);
+    want.push(stand);
+    for (const i of want) {
+      if (i < 0 || i >= frames.length || bitmaps.has(i) || !frames[i]) continue;
+      bitmaps.set(i, null);
+      createImageBitmap(frames[i]).then(bm => {
+        if (bitmaps.get(i) === null) { bitmaps.set(i, bm); drawFrame() } else bm.close(); // undefined: dropped while decoding
+      }, () => bitmaps.delete(i));
     }
-    return best;
-  };
-  const load = i => fetch(url(i)).then(r => r.ok ? r.blob() : Promise.reject()).then(b => {
-    frames[i] = b;
-    if (i === last) createImageBitmap(b).then(bm => { plate = bm; edges = null; drawn = ''; drawFrame() });
+  }
+  const target = () => Math.round((still ? 1 : shown) * (frames.length - 1));
+
+  // Canvas pixels: the video is 1280px wide, so more than 1x on wide screens only costs speed; phones show it larger, up to 2x.
+  function sizeCanvas() {
+    const phone = innerWidth < 760, d = Math.min(devicePixelRatio || 1, phone ? 2 : 1);
+    cv.width = Math.round(innerWidth * d); cv.height = Math.round(innerHeight * d);
+    edges = null; drawn = ''; drawFrame();
+  }
+  function layout(iw, ih) {
+    const w = cv.width, h = cv.height, phone = innerWidth < 760;
+    // phones: a little wider than the screen, below the headline; wide screens: fill the screen
+    const s = phone ? w * 1.4 / iw : Math.max(w / iw, h / ih);
+    const dw = iw * s, dh = ih * s;
+    return { w, h, dw, dh, dx: (w - dw) / 2, dy: phone ? h * .6 - dh / 2 : (h - dh) / 2 };
+  }
+  // Above and below the video (phones): the last frame's plain top and bottom rows, fading into the video
+  // so bubbles touching the edge don't end on a hard line. Built once per size, drawn as one image.
+  function buildEdges(plate) {
+    const iw = plate.width, ih = plate.height, { w, h, dw, dh, dx, dy } = layout(iw, ih);
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d'), band = dh * .12, n = 12;
+    g.drawImage(plate, 0, 0, iw, 1, dx, 0, dw, dy + 1);
+    g.drawImage(plate, 0, ih - 1, iw, 1, dx, dy + dh - 1, dw, h - dy - dh + 1);
+    for (let k = 0; k < n; k++) {
+      g.globalAlpha = 1 - k / n;
+      g.drawImage(plate, 0, 0, iw, 1, dx, dy + band * k / n, dw, band / n + 1);
+      g.drawImage(plate, 0, ih - 1, iw, 1, dx, dy + dh - band * (k + 1) / n, dw, band / n + 1);
+    }
+    return c;
+  }
+  function drawFrame() {
+    if (!frames.length) return;
+    const want = target();
+    prefetch(want);
+    // the nearest decoded frame; while none near is downloaded yet, the closest one that is; else keep what's on screen
+    let i = -1;
+    for (let d = 0; d <= AHEAD && i < 0; d++) for (const j of [want - d, want + d]) if (bitmaps.get(j)) { i = j; break }
+    if (i < 0 && bitmaps.get(nearest(want))) i = nearest(want);
+    if (i < 0 || i + '' === drawn) return;
+    drawn = i + '';
+    const im = bitmaps.get(i), { dw, dh, dx, dy } = layout(im.width, im.height);
+    ctx.drawImage(im, dx, dy, dw, dh);
+    story.classList.add('has-frames'); // swap the still image for the canvas once it has a picture
+    if (dy > 0 && plate) ctx.drawImage(edges || (edges = buildEdges(plate)), 0, 0);
+  }
+  // Ease the shown frame toward the scroll position, so one wheel step plays several frames instead of jumping.
+  function ease() {
+    shown += (progress - shown) * .25;
+    if (Math.abs(progress - shown) < .0008) shown = progress;
     drawFrame();
-  });
-  const worker = () => { const i = nextToLoad(); if (i < 0) return; requested[i] = 1; return load(i).catch(() => {}).then(worker) };
-  sizeCanvas();
-  for (let k = 0; k < 6; k++) worker();
-}).catch(showLast);
-update(); shown = progress;
+    easing = shown !== progress;
+    if (easing) requestAnimationFrame(ease);
+  }
+  function update() {
+    ticking = false;
+    const r = story.getBoundingClientRect();
+    progress = clamp(-r.top / (r.height - innerHeight));
+    beats.forEach((b, i) => b.classList.toggle('on', progress < +b.dataset.to && (i === 0 || progress >= +beats[i - 1].dataset.to)));
+    $('#cue').style.opacity = progress > .03 ? 0 : 1;
+    if (still) shown = progress;
+    if (!easing && shown !== progress) { easing = true; requestAnimationFrame(ease) }
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update) } }, { passive: true });
+  addEventListener('resize', () => { sizeCanvas(); update() });
+
+  // Without the frames (e.g. index.html opened as a file) the finished outfit stays as a still image.
+  const showLast = () => { $('#still').src = 'assets/frames/0190.webp' };
+  if (still) showLast();
+  fetch('assets/frames/manifest.json').then(r => r.ok ? r.json() : Promise.reject()).then(m => {
+    if (!(m.count > 0) || !window.createImageBitmap) return showLast();
+    frames = new Array(m.count).fill(null);
+    const url = i => `assets/frames/${String(i + 1).padStart(4, '0')}.${m.ext || 'webp'}`;
+    const requested = new Uint8Array(m.count), STEP = 6, last = m.count - 1;
+    // Download order, re-chosen for every file: the frames just ahead of the visitor first; then every 6th frame
+    // (and the last, which the phone edges use) so any scroll position has a close frame early; then the rest, nearest first.
+    const nextToLoad = () => {
+      const c = target(); let best = -1, bestCost = Infinity;
+      for (let i = 0; i < m.count; i++) {
+        if (requested[i]) continue;
+        const dist = i >= c ? i - c : (c - i) * 2; // visitors mostly scroll down
+        const cost = dist <= AHEAD ? dist : (i % STEP && i !== last ? 2000 : 1000) + dist;
+        if (cost < bestCost) { bestCost = cost; best = i }
+      }
+      return best;
+    };
+    const load = i => fetch(url(i)).then(r => r.ok ? r.blob() : Promise.reject()).then(b => {
+      frames[i] = b;
+      if (i === last) createImageBitmap(b).then(bm => { plate = bm; edges = null; drawn = ''; drawFrame() });
+      drawFrame();
+    });
+    const worker = () => { const i = nextToLoad(); if (i < 0) return; requested[i] = 1; return load(i).catch(() => {}).then(worker) };
+    sizeCanvas();
+    for (let k = 0; k < 6; k++) worker();
+  }).catch(showLast);
+  update(); shown = progress;
+}
 
 /* ---------- self-check: open index.html#selftest and look at the console ---------- */
 if (location.hash === '#selftest') {
