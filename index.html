@@ -274,6 +274,8 @@ welcome-set,Welcome Home Gift Box,newborn,69,"0-3m, 3-6m",Oat,https://images.uns
 // Paste the Google Sheet's "Publish to web" CSV link here (see README). Empty = use the sample products above.
 const SHEET_CSV_URL = '';
 const WHATSAPP = '96181909560';
+// Paste the visit-log web app link here (see README, "Seeing who visits"). Empty = nothing is logged.
+const LOG_URL = '';
 const BAG_KEY = 'littlecloud-bag';
 
 const $ = s => document.querySelector(s);
@@ -339,7 +341,7 @@ function setFilter(age) {
   document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.filter === age));
   renderGrid();
 }
-document.querySelectorAll('.chip').forEach(c => c.onclick = () => setFilter(c.dataset.filter));
+document.querySelectorAll('.chip').forEach(c => c.onclick = () => { setFilter(c.dataset.filter); track('filter', c.dataset.filter) });
 document.querySelectorAll('.age').forEach(a => a.onclick = () => { setFilter(a.dataset.age); $('#products').scrollIntoView() });
 
 /* ---------- bag ---------- */
@@ -370,6 +372,7 @@ function addToBag(id, size = '', colour = '') {
   saveBag(); renderBag();
   $('#bagBtn').classList.remove('bump'); void $('#bagBtn').offsetWidth; $('#bagBtn').classList.add('bump');
   toast(`${p.name} added to your bag`);
+  track('add to bag', `${p.name} (${size}, ${colour})`);
 }
 
 function renderBag() {
@@ -402,13 +405,31 @@ $('#lines').addEventListener('click', e => {
   saveBag(); renderBag();
 });
 const dlg = $('#bag');
-$('#bagBtn').onclick = () => { renderBag(); dlg.showModal() };
+$('#bagBtn').onclick = () => { renderBag(); dlg.showModal(); track('open bag') };
 $('#bagClose').onclick = () => dlg.close();
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close() });
 $('#waBtn').onclick = () => {
   const s = orderSummary(bag, byId); if (!s.count) return;
+  track('order on WhatsApp', `${s.count} item${s.count === 1 ? '' : 's'}, ${money(s.total)}`);
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(s.text)}`, '_blank', 'noopener');
 };
+/* ---------- visit log: one row per event in your Google Sheet ---------- */
+function track(event, detail = '') {
+  if (!LOG_URL) return;
+  let visitor = localStorage.getItem('littlecloud-visitor');
+  if (!visitor) localStorage.setItem('littlecloud-visitor', visitor = Math.random().toString(36).slice(2, 10));
+  const ua = navigator.userAgent;
+  const os = (ua.match(/iPhone|iPad|Android|Windows|Mac OS X|Linux/) || ['Other'])[0].replace('Mac OS X', 'Mac');
+  const browser = (ua.match(/Edg|OPR|SamsungBrowser|Instagram|FBAN|Chrome|CriOS|Firefox|FxiOS|Safari/) || ['Other'])[0];
+  const device = /iPad|Tablet/.test(ua) ? 'tablet' : /Mobi|iPhone|Android/.test(ua) ? 'phone' : 'computer';
+  // text/plain keeps it a "simple" request, so Google's script accepts it without a CORS preflight
+  navigator.sendBeacon(LOG_URL, JSON.stringify({
+    event, detail, visitor, ref: new URLSearchParams(location.search).get('ref') || '',
+    referrer: document.referrer, device, os, browser, screen: `${screen.width}x${screen.height}`,
+    language: navigator.language, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+  }));
+}
+track('visit');
 let toastTimer;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2200) }
 
