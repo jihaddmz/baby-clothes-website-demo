@@ -173,7 +173,7 @@ dialog.bag::backdrop{background:rgba(43,47,58,.4)}
 <section class="story" id="story" aria-label="Baby clothes floating in bubbles come together into one outfit">
   <div class="pin">
     <canvas id="cv" aria-hidden="true"></canvas>
-    <img class="fallback" src="assets/frames/0190.webp" alt="" aria-hidden="true">
+    <img class="fallback" id="still" src="assets/frames/0001.webp" alt="" aria-hidden="true">
     <div class="beats">
       <div class="beat on" data-to=".24"><h1>1. Light as a bubble.</h1><p>Clothes so soft they feel like floating.</p></div>
       <div class="beat" data-to=".44"><h2>2. Little treasures inside.</h2><p>Organic cotton, picked for the tiniest skin.</p></div>
@@ -445,13 +445,22 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 // Frames are kept as compressed files (frames[i] is a Blob) and decoded off the main thread, for a window
 // around the current one. Drawing an <img>, or createImageBitmap(<img>), decodes on the main thread and stalls the scroll.
 const bitmaps = new Map(), AHEAD = 12;
+// The downloaded frame closest to c (c itself once it has arrived): what to show while the frames around c are still on their way.
+function nearest(c) {
+  for (let d = 0; d < frames.length; d++) for (const j of [c - d, c + d]) if (frames[j]) return j;
+  return -1;
+}
 function prefetch(c) {
-  for (const [i, bm] of bitmaps) if (Math.abs(i - c) > AHEAD) { bm && bm.close(); bitmaps.delete(i) }
-  for (let d = 0; d <= AHEAD; d++) for (const i of d ? [c + d, c - d] : [c]) {
+  const stand = nearest(c);
+  for (const [i, bm] of bitmaps) if (Math.abs(i - c) > AHEAD && i !== stand) { bm && bm.close(); bitmaps.delete(i) }
+  const want = [c];
+  for (let d = 1; d <= AHEAD; d++) want.push(c + d, c - d);
+  want.push(stand);
+  for (const i of want) {
     if (i < 0 || i >= frames.length || bitmaps.has(i) || !frames[i]) continue;
     bitmaps.set(i, null);
     createImageBitmap(frames[i]).then(bm => {
-      if (bitmaps.get(i) === null && Math.abs(i - target()) <= AHEAD) { bitmaps.set(i, bm); drawFrame() } else bm.close();
+      if (bitmaps.get(i) === null) { bitmaps.set(i, bm); drawFrame() } else bm.close(); // undefined: dropped while decoding
     }, () => bitmaps.delete(i));
   }
 }
@@ -489,9 +498,10 @@ function drawFrame() {
   if (!frames.length) return;
   const want = target();
   prefetch(want);
-  // the nearest decoded frame; until one is ready, keep what's on screen
+  // the nearest decoded frame; while none near is downloaded yet, the closest one that is; else keep what's on screen
   let i = -1;
   for (let d = 0; d <= AHEAD && i < 0; d++) for (const j of [want - d, want + d]) if (bitmaps.get(j)) { i = j; break }
+  if (i < 0 && bitmaps.get(nearest(want))) i = nearest(want);
   if (i < 0 || i + '' === drawn) return;
   drawn = i + '';
   const im = bitmaps.get(i), { dw, dh, dx, dy } = layout(im.width, im.height);
@@ -519,22 +529,35 @@ function update() {
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update) } }, { passive: true });
 addEventListener('resize', () => { sizeCanvas(); update() });
 
+// Without the frames (e.g. index.html opened as a file) the finished outfit stays as a still image.
+const showLast = () => { $('#still').src = 'assets/frames/0190.webp' };
+if (still) showLast();
 fetch('assets/frames/manifest.json').then(r => r.ok ? r.json() : Promise.reject()).then(m => {
-  if (!(m.count > 0) || !window.createImageBitmap) return;
+  if (!(m.count > 0) || !window.createImageBitmap) return showLast();
   frames = new Array(m.count).fill(null);
   const url = i => `assets/frames/${String(i + 1).padStart(4, '0')}.${m.ext || 'webp'}`;
+  const requested = new Uint8Array(m.count), STEP = 6, last = m.count - 1;
+  // Download order, re-chosen for every file: the frames just ahead of the visitor first; then every 6th frame
+  // (and the last, which the phone edges use) so any scroll position has a close frame early; then the rest, nearest first.
+  const nextToLoad = () => {
+    const c = target(); let best = -1, bestCost = Infinity;
+    for (let i = 0; i < m.count; i++) {
+      if (requested[i]) continue;
+      const dist = i >= c ? i - c : (c - i) * 2; // visitors mostly scroll down
+      const cost = dist <= AHEAD ? dist : (i % STEP && i !== last ? 2000 : 1000) + dist;
+      if (cost < bestCost) { bestCost = cost; best = i }
+    }
+    return best;
+  };
   const load = i => fetch(url(i)).then(r => r.ok ? r.blob() : Promise.reject()).then(b => {
     frames[i] = b;
-    if (i === m.count - 1) createImageBitmap(b).then(bm => { plate = bm; edges = null; drawn = ''; drawFrame() });
-    if (Math.abs(i - target()) <= AHEAD) drawFrame();
+    if (i === last) createImageBitmap(b).then(bm => { plate = bm; edges = null; drawn = ''; drawFrame() });
+    drawFrame();
   });
-  // the first frame shows before the canvas replaces the still image; then the rest, a few at a time
+  const worker = () => { const i = nextToLoad(); if (i < 0) return; requested[i] = 1; return load(i).catch(() => {}).then(worker) };
   sizeCanvas();
-  load(0).then(() => {
-    let next = 1; const worker = () => next < m.count ? load(next++).catch(() => {}).then(worker) : null;
-    for (let k = 0; k < 6; k++) worker();
-  }).catch(() => {});
-}).catch(() => {}); // frames can't load (e.g. opened as a file): the last frame shows as a still image
+  for (let k = 0; k < 6; k++) worker();
+}).catch(showLast);
 update(); shown = progress;
 
 /* ---------- self-check: open index.html#selftest and look at the console ---------- */
