@@ -1,9 +1,9 @@
-# Google Flow prompts for the scroll story
+# Google Flow prompts for the hero video
 
-Generate **one 8-second video** in Google Flow (Text to Video, Veo, 16:9, 8 s). The site plays it frame by frame as you scroll: forward when you scroll down, backward when you scroll up.
+Generate **one 8-second video** in Google Flow (Text to Video, Veo, 16:9, 8 s). The site plays it once when the page opens and rests on its last frame, so make the last frame the shot you want visitors to see.
 Headlines are added by the website, so the video has **no text**.
 
-**No cut-outs:** every prompt keeps the same seamless cream background (`#f7f1e8`, the page colour) in every frame, so the frames blend straight into the page. Don't remove the background colour line from any prompt.
+**No cut-outs:** every prompt keeps the same seamless cream background (`#f7f1e8`, the page colour) in every frame, so the video blends into the page. Don't remove the background colour line from any prompt.
 
 ## Shared style (already written into every prompt below)
 
@@ -89,18 +89,18 @@ Headlines: **1. A little room of their own.** · **2. Open the wardrobe.** · **
 ## Tips for a better take
 - **Consistent look:** make a first image and a last image in Flow (Text to Image, same style block), then use **Frames to Video** with them as start and end frames and the same prompt.
 - **Missed or rushed beats:** generate 3–4 takes and keep the best, or use **Extend** in Scenebuilder to continue from the last good moment.
-- **Background drifts or gets a floor/horizon:** regenerate; the scroll story only blends cleanly if the edges of every frame are plain cream.
+- **Background drifts or gets a floor/horizon:** regenerate; the video only blends cleanly into the page if the edges of every frame are plain.
 
-## From video to scroll frames
+## From Flow video to the site
 
-Save the video as `story.mp4` in this folder, then:
+Save the video as `story.mp4` in this folder, then make the web video (no sound, starts playing before it has fully downloaded) and its two still images:
 
 ```bash
-mkdir -p assets/frames && ffmpeg -i story.mp4 -an -c:v libwebp -quality 72 assets/frames/%04d.webp
+ffmpeg -i story.mp4 -an -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -movflags +faststart assets/hero.mp4
 ```
 
 ```bash
-echo "{\"count\": $(ls assets/frames/*.webp | wc -l), \"ext\": \"webp\"}" > assets/frames/manifest.json
+ffmpeg -i story.mp4 -frames:v 1 -c:v libwebp -quality 72 assets/hero-poster.webp && ffmpeg -sseof -0.1 -i story.mp4 -frames:v 1 -update 1 -c:v libwebp -quality 72 assets/hero-end.webp
 ```
 
-Reload the page to see the new frames. The video's own background colour can differ from the page: the site fills around it with the background from the video's last frame. If a headline sits on the wrong moment, change the `data-to` values on the `.beat` elements in `index.html` (each is the scroll point, 0–1, where that headline ends).
+Reload the page to see it. On wide screens the headline sits on the left, so keep the left third of the final frame free.

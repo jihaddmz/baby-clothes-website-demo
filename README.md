@@ -1,13 +1,10 @@
 # Little Cloud — baby clothes demo
 
-Single-page shop for organic baby clothes: a hero video (baby clothes float in on soap bubbles, the bubbles pop and the pieces come together into one outfit), with a scroll-driven version of it kept as an option, products by age, a bag, and ordering on WhatsApp.
+Single-page shop for organic baby clothes: a hero video (baby clothes float in on soap bubbles, the bubbles pop and the pieces come together into one outfit), products by age, a bag, and ordering on WhatsApp.
 
 Open `index.html` through any static server (e.g. `python3 -m http.server`) or host it on Netlify / GitHub Pages. No build step.
 
-- **Hero, two versions:** set `HERO_DEFAULT` near the top of the script, or add `?hero=video` / `?hero=scroll` to the address to compare them.
-  - `video` (default): `assets/hero.mp4` plays once, muted, when the page opens and rests on the finished outfit (like the headset demo). With reduced motion, or if the browser refuses autoplay, the last frame shows as a still picture.
-  - `scroll`: 190 frames from the same video in `assets/frames/`, drawn on a canvas as you scroll. If the frames can't load (for example when `index.html` is opened as a file), the last frame shows as a still image.
-  - To use a new video, see [FLOW_PROMPTS.md](FLOW_PROMPTS.md), and re-encode it for the video hero with `ffmpeg -i story.mp4 -an -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -movflags +faststart assets/hero.mp4`.
+- **Hero video:** `assets/hero.mp4` plays once, muted, when the page opens and rests on the finished outfit (like the headset demo). `assets/hero-poster.webp` shows until it starts; with reduced motion, or if the browser refuses autoplay, `assets/hero-end.webp` (its last frame) shows instead. To use a new video, see [FLOW_PROMPTS.md](FLOW_PROMPTS.md).
 - **Bag:** kept in the visitor's browser. **Order on WhatsApp** opens a chat with `+961 81 909 560` and the order already written, with prices taken from the current product list. Change the number in `WHATSAPP` near the top of the script.
 - **Self-check:** open `index.html#selftest` and look for `selftest ok` in the browser console.
 
@@ -19,7 +16,7 @@ Open `index.html` through any static server (e.g. `python3 -m http.server`) or h
    |---|---|---|---|---|---|---|---|---|---|
    | cloud-romper | Cloud Ribbed Romper | newborn | 29 | 0-3m, 3-6m | Oat, Grey | https://… | New | yes | yes |
 
-   - `id`: short unique name, no spaces. Keep `welcome-set` for the gift box (the Gift sets section adds it to the bag).
+   - `id`: short unique name, no spaces.
    - `age`: `newborn`, `baby` or `toddler` (drives the filters).
    - `price`: in USD, e.g. `29` or `24.50`.
    - `sizes`, `colours`: separated by commas.
