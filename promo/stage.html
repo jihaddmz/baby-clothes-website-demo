@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Little Cloud pitch stage</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..600,100&family=Inter:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#f7f1e8;font-family:Inter,sans-serif;color:#2b2f3a}
+.serif{font-family:Fraunces,serif;font-variation-settings:"SOFT" 100}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+#stage{position:absolute;inset:0}
+/* MacBook */
+#mac{position:absolute;left:150px;top:200px;width:1300px;height:760px;transform-origin:50% 100%}
+#lid{position:absolute;left:84px;top:0;width:1132px;height:720px;background:#16171b;border-radius:26px 26px 6px 6px;padding:16px;box-shadow:0 0 0 2px #3a3c43 inset}
+#screen{width:1100px;height:688px;background:#fff;border-radius:8px;overflow:hidden;position:relative}
+#bar{height:28px;background:#ebe6df;display:flex;align-items:center;padding:0 12px;gap:7px;font-size:12px;color:#55596a}
+#bar i{width:11px;height:11px;border-radius:50%;display:block}
+#bar span{margin-left:16px;background:#fff;padding:4px 14px;border-radius:7px 7px 0 0;align-self:flex-end;height:22px}
+#macPage{width:1100px;height:660px;display:block}
+#base{position:absolute;left:0;top:718px;width:1300px;height:24px;background:linear-gradient(#d9dadf,#a9abb2);border-radius:2px 2px 22px 22px;box-shadow:0 24px 40px -18px rgba(43,47,58,.45)}
+#base:before{content:"";position:absolute;left:570px;top:0;width:160px;height:9px;background:#b7b9bf;border-radius:0 0 10px 10px}
+/* iPhone */
+#phone{position:absolute;left:1440px;top:300px;width:318px;height:660px;background:#16171b;border-radius:56px;padding:14px;box-shadow:0 0 0 3px #4a4d55 inset,0 40px 60px -20px rgba(43,47,58,.5);transform-origin:50% 100%}
+#pscreen{width:290px;height:632px;border-radius:44px;overflow:hidden;background:#f7f1e8;position:relative}
+#status{height:39px;display:flex;justify-content:space-between;align-items:center;padding:6px 28px 0;font:600 13px Inter,sans-serif}
+#island{position:absolute;left:96px;top:9px;width:98px;height:27px;background:#000;border-radius:20px}
+#phonePage{width:290px;height:593px;display:block}
+.ripple{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(43,47,58,.28);border:2px solid rgba(255,255,255,.9);pointer-events:none;opacity:0}
+/* text */
+#cap{position:absolute;left:0;right:0;top:62px;text-align:center}
+#cap h2{font-size:46px;font-weight:600;line-height:1.1}
+#cap p{font-size:22px;color:#6b6f7c;margin-top:12px}
+#title,#end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#title h1,#end h1{font-size:110px;font-weight:600;line-height:1}
+#title p,#end p{font-size:30px;color:#6b6f7c;margin-top:22px}
+#end ul{list-style:none;display:flex;gap:18px;margin-top:40px;padding:0}
+#end li{background:#fff;border-radius:40px;padding:14px 28px;font-size:24px;font-weight:500;box-shadow:0 8px 30px -12px rgba(43,47,58,.3)}
+#chat{position:absolute;left:1040px;top:420px;width:380px;background:#dcf8c6;border-radius:22px 22px 4px 22px;padding:20px 22px;font-size:17px;line-height:1.45;white-space:pre-wrap;box-shadow:0 20px 50px -16px rgba(43,47,58,.45);opacity:0}
+#chat small{display:block;text-align:right;color:#6b7d68;font-size:13px;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="blob" style="left:-120px;top:-160px;width:720px;height:620px;background:#f6d3cf"></div>
+<div class="blob" style="right:-160px;bottom:-200px;width:820px;height:700px;background:#cfe0ee"></div>
+<div class="blob" style="left:760px;top:520px;width:520px;height:420px;background:#efe2cf"></div>
+
+<div id="stage">
+  <div id="mac">
+    <div id="lid"><div id="screen">
+      <div id="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>Little Cloud — Organic Baby Clothes</span></div>
+      <img id="macPage" alt="">
+    </div></div>
+    <div id="base"></div>
+  </div>
+  <div id="phone"><div id="pscreen">
+    <div id="island"></div>
+    <div id="status"><span>9:41</span><span>●●● ▮</span></div>
+    <img id="phonePage" alt="">
+  </div></div>
+  <div id="chat"></div>
+  <div id="cap"><h2 class="serif"></h2><p></p></div>
+</div>
+
+<div id="title">
+  <svg width="150" height="98" viewBox="0 0 34 22"><path d="M9 21a8 8 0 1 1 2.4-15.6A9 9 0 0 1 28 8a6.5 6.5 0 0 1-1 13Z" fill="#cfe0ee" stroke="#2b2f3a" stroke-width="1.2"/></svg>
+  <h1 class="serif" style="margin-top:26px">Little Cloud</h1>
+  <p>Online shop for organic baby clothes</p>
+</div>
+<div id="end">
+  <h1 class="serif">Little Cloud</h1>
+  <p>A shop your customers can use from any screen</p>
+  <ul><li>Works on every screen</li><li>No app needed</li><li>Orders straight to WhatsApp</li></ul>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const ramp = (v, a, b) => ease(clamp((v - a) / (b - a)));
+const MAC_S = 1100 / 1440, PH_S = 290 / 390;
+const CAPS = [
+  [0, 9, 'A hero film that plays the moment the page opens', 'Bright, calm and on brand from the first second'],
+  [9.5, 15, 'Shop by age, size and colour', 'Products are edited from a simple Google Sheet'],
+  [15.3, 26.5, 'Add to bag, then order on WhatsApp in one tap', 'The full order arrives as a ready-to-read message'],
+];
+let ripples = [];
+// called once by render.js: frame folders, tap logs and the order text
+window.setup = (cfg) => {
+  Object.assign(window, cfg);
+  const mk = (parent, x, y, T) => { const r = document.createElement('div'); r.className = 'ripple'; r.style.left = x + 'px'; r.style.top = y + 'px'; parent.appendChild(r); ripples.push({ r, T }) };
+  cfg.phoneTaps.forEach(t => mk($('#pscreen'), t.x * PH_S, 39 + t.y * PH_S, t.T));
+  cfg.macTaps.forEach(t => mk($('#screen'), t.x * MAC_S, 28 + t.y * MAC_S, t.T));
+  $('#chat').innerHTML = cfg.order.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])) + '<small>9:41 ✓✓</small>';
+};
+// draw video frame f (30 fps); device time T = V - 3
+window.draw = (f) => {
+  const V = f / 30, T = V - 3, idx = String(Math.round(clamp(T * 30, 0, frames - 1))).padStart(5, '0');
+  $('#macPage').src = macDir + '/' + idx + '.jpg';
+  $('#phonePage').src = phoneDir + '/' + idx + '.jpg';
+  const tIn = ramp(V, 2, 3.6), tOut = ramp(V, 29, 30.2);
+  $('#title').style.opacity = 1 - ramp(V, 1.8, 2.6);
+  $('#title').style.transform = `translateY(${-30 * ramp(V, 1.8, 2.6)}px)`;
+  $('#end').style.opacity = ramp(V, 29.6, 30.6);
+  $('#end').style.transform = `translateY(${30 * (1 - ramp(V, 29.6, 30.6))}px)`;
+  const focus = ramp(T, 14.6, 15.6) * (1 - ramp(T, 26, 26.8));
+  $('#mac').style.transform = `translateY(${(1 - tIn) * 500 + tOut * 600}px) scale(${1 - .04 * focus})`;
+  $('#mac').style.opacity = clamp(tIn * 1.5) * (1 - tOut) * (1 - .35 * focus);
+  $('#phone').style.transform = `translate(${-80 * focus}px,${(1 - ramp(V, 2.4, 4)) * 900 + tOut * 700}px) scale(${1 + .14 * focus})`;
+  $('#phone').style.opacity = 1 - tOut;
+  // captions with crossfade
+  let op = 0, cur = null;
+  for (const c of CAPS) { const o = ramp(T, c[0], c[0] + .6) * (1 - ramp(T, c[1] - .5, c[1])); if (o > op) { op = o; cur = c } }
+  if (cur) { $('#cap h2').textContent = cur[2]; $('#cap p').textContent = cur[3] }
+  $('#cap').style.opacity = op;
+  $('#cap').style.transform = `translateY(${(1 - op) * 14}px)`;
+  for (const { r, T: t } of ripples) { const p = (T - t) / .6; r.style.opacity = p >= 0 && p <= 1 ? 1 - p : 0; r.style.transform = `scale(${.6 + p * .9})` }
+  const ch = ramp(T, 23, 23.6) * (1 - ramp(T, 26.2, 26.8));
+  $('#chat').style.opacity = ch;
+  $('#chat').style.transform = `translateY(${(1 - ch) * 24}px)`;
+  return Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+};
+</script>
+</body>
+</html>
